@@ -1,0 +1,27 @@
+{
+  "name": "チズクイズ｜地図のクイズ（アプリ帖版）",
+  "short_name": "チズクイズ・帖",
+  "description": "日本は47都道府県のタイル地図（1県1マス、位置関係がわかる並び）、世界は約80か国を首都の位置の点で表した地図。クイズは「どこ？（地図をタップ）」「なに県？なに国？（4択）」「県庁所在地・首都」「何地方・何州」。地方・州でしぼる、まちがえ",
+  "id": "/note/chizu-quiz/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#cfe6e5",
+  "theme_color": "#1b4c60",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

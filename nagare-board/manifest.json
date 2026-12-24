@@ -1,0 +1,27 @@
+{
+  "name": "ナガレボード｜めあて・流れ・残り時間を映す（アプリ帖版）",
+  "short_name": "ナガレボード・帖",
+  "description": "授業のめあてと流れ（活動の時間・形・声の大きさ）を入れておくと、教室のテレビやプロジェクターに大きく映して、いまの活動と残り時間を見せられます。データは端末の中だけ。",
+  "id": "/note/nagare-board/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e3edef",
+  "theme_color": "#123f62",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

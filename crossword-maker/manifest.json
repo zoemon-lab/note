@@ -1,0 +1,27 @@
+{
+  "name": "クロスワードメーカー｜クロスワード自動作成（アプリ帖版）",
+  "short_name": "クロスワードメーカー・帖",
+  "description": "「こたえ：説明」を1行ずつ書くだけで、できるだけ多く・コンパクトに交わるように何百通りも試して配置し、番号つきのマス・タテのカギ／ヨコのカギ・解答をつくります。カタカナ・ひらがな・英語に対応、小さい「ッャュョ」は大きな字にそろえる設定、気に",
+  "id": "/note/crossword-maker/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e9e5d9",
+  "theme_color": "#313333",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

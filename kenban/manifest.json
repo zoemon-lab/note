@@ -1,0 +1,27 @@
+{
+  "name": "ケンバン｜鍵盤と音名・階名（アプリ帖版）",
+  "short_name": "ケンバン・帖",
+  "description": "2オクターブの鍵盤（パソコンのキーでもひける）で、音名をドレミ・CDE（英米）・ハニホ（日本）・ドイツ音名で表示。クイズは「この音はどこ？（鍵盤をタップ）」「五線の音符を読む（ト音記号・ヘ音記号）」「聞いて当てる（基準のドを聞いてから）」「",
+  "id": "/note/kenban/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#372832",
+  "theme_color": "#362734",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

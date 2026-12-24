@@ -1,0 +1,27 @@
+{
+  "name": "ジカンヨミ｜授業の時間配分（アプリ帖版）",
+  "short_name": "ジカンヨミ・帖",
+  "description": "「導入5分・説明10分・演習20分…」と活動を並べると、合計と授業時間（45分・50分など）との差、それぞれの開始・終了の時刻を出します。帯グラフで配分をひと目で。授業中は「今どの活動で、あと何分か」を大きく表示するモードも。発表会の時間計",
+  "id": "/note/jikan-yomi/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#dcebf1",
+  "theme_color": "#194a78",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

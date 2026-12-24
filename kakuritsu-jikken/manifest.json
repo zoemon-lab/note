@@ -1,0 +1,27 @@
+{
+  "name": "カクリツジッケン｜確率のシミュレーション（アプリ帖版）",
+  "short_name": "カクリツジッケン・帖",
+  "description": "コイン（1〜3枚）、サイコロ（1個・2個の和）、くじ（先に引くと得？）、袋の玉、画びょう（確率がわからないもの）を、1回ずつ・10回・1000回・1万回と試せます。相対度数が確率に近づくグラフ（回数は対数目もり）と、結果の分布と理論の確率の",
+  "id": "/note/kakuritsu-jikken/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#164738",
+  "theme_color": "#144638",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

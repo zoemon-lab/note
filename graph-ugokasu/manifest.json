@@ -1,0 +1,27 @@
+{
+  "name": "グラフウゴカス｜関数のグラフ（アプリ帖版）",
+  "short_name": "グラフウゴカス・帖",
+  "description": "比例・一次関数・反比例・y=ax²（発展で頂点の形も）を式からかき、スライダーやグラフ上の点を動かして a・b の役割を見せます。いくつも重ねて交点の座標、変域とyの変域、変化の割合（2点を結ぶ直線）、対応の表も。グラフを見て式をあてる練習",
+  "id": "/note/graph-ugokasu/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#dcebf6",
+  "theme_color": "#133964",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
