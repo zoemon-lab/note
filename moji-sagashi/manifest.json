@@ -1,0 +1,27 @@
+{
+  "name": "モジサガシ｜用語さがしパズル（アプリ帖版）",
+  "short_name": "モジサガシ・帖",
+  "description": "さがす用語を並べるだけで、タテ・ヨコ・ナナメ・さかさまに隠した文字パズルを作ります。カタカナ・ひらがな・英語、マスの数、向き（やさしい〜むずかしい）を選べて、気に入るまで作りなおし。用語の一覧の代わりに説明（ヒント）を出すことも。印刷・解答",
+  "id": "/note/moji-sagashi/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e1edce",
+  "theme_color": "#154c40",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+<title>ホウテイシキステップ｜方程式を1行ずつ解いて、どの行で間違えたかを見つける｜アプリ帖版</title>
+<meta name="description" content="問題の式と、自分の途中式を1行ずつ入れると、どの行まで正しくて、どの行で解が変わったかを示します。「移項で符号を変え忘れ」「かっこの中の全部にかけていない」「分母をはらうとき かけ忘れ」「わる数が逆」「±の忘れ」などの原因も推測。一次方程式（かっこ・分数・小数）と二次方程式に対応。検算、模範の解き方、レベル別の練習問題つき。">
+<meta name="theme-color" content="#283d69">
+<meta property="og:title" content="ホウテイシキステップ｜方程式を1行ずつ解いて、どの行で間違えたかを見つける">
+<meta property="og:type" content="website">
+<meta property="og:description" content="問題の式と、自分の途中式を1行ずつ入れると、どの行まで正しくて、どの行で解が変わったかを示します。「移項で符号を変え忘れ」「かっこの中の全部にかけていない」「分母をはらうとき かけ忘れ」「わる数が逆」「±の忘れ」などの原因も推測。一次方程式（かっこ・分数・小数）と二次方程式に対応。検算、模範の解き方、レベル別の練習問題つき。">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ホウテイシキステップ">
+<style id="pagecss">@page{size:A4 portrait;margin:10mm}</style>
+<style>
+:root{--a:#0f766e}
+:root{
+  --bg:#f4f6f8; --card:#fff; --text:#1f2a30; --muted:#67757d; --line:#e0e6ea; --line2:#bccad2;
+  --a3:color-mix(in srgb,var(--a) 13%,#fff); --a2:color-mix(in srgb,var(--a) 78%,#000);
+  --r:#e0453a; --b:#2f6fd6; --o:#f08a24; --g:#22a06b;
+  --shadow:0 6px 24px rgba(20,40,60,.08); --rad:18px;
+  --font:ui-rounded,"Hiragino Maru Gothic ProN","Hiragino Sans","Zen Maru Gothic","Yu Gothic UI","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1417;--card:#181f23;--text:#e5ecef;--muted:#98a6ad;--line:#2a3439;--line2:#45535a;
+    --a3:color-mix(in srgb,var(--a) 22%,#181f23);--a2:color-mix(in srgb,var(--a) 60%,#fff);--shadow:0 6px 24px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hide{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:10px 14px calc(60px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;cursor:pointer}
+.logo .ic{width:40px;height:40px;border-radius:12px;background:var(--a);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;flex:none;font-family:"Hiragino Sans",sans-serif}
+.logo small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav.tabs{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;padding-bottom:2px}
+nav.tabs button{flex:none;padding:9px 15px;border-radius:999px;font-weight:800;background:var(--card);border:2px solid var(--line);color:var(--muted)}
+nav.tabs button.on{background:var(--a);border-color:var(--a);color:#fff}
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);padding:16px 18px;margin:0 0 14px;border:1px solid var(--line)}
+.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.card h2 .sub{font-size:12.5px;color:var(--muted);font-weight:700}
+.card h2 .r{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.card h3{font-size:15px;margin:14px 0 6px}
+.muted{color:var(--muted)}.small{font-size:13px}.b{font-weight:800}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lbl{font-weight:800;font-size:13.5px;margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:999px;font-weight:800;background:var(--a3);color:var(--a2);white-space:nowrap;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.main{background:var(--a);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--a) 30%,transparent)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--text)}
+.btn.sm{padding:6px 12px;font-size:13.5px}
+.btn.warn{background:var(--r);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:800;border:2px solid var(--line);white-space:nowrap}
+.chip.on{background:var(--a);border-color:var(--a);color:#fff}
+.chip.sm{padding:3px 9px;font-size:12.5px}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap;border:1px solid var(--line)}
+.seg button{padding:6px 11px;border-radius:9px;font-weight:800;font-size:13.5px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--a2);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.inp{border:2px solid var(--line);border-radius:11px;padding:7px 10px;background:var(--card);min-width:0}
+.inp:focus{outline:none;border-color:var(--a)}
+.w100{width:100%}.w4{width:4.5em}.w6{width:6.5em}.w9{width:9.5em}.w12{width:13em}.w16{width:17em}
+input[type=date].inp{width:10.2em;padding:6px 6px}
+input[type=time].inp{width:7em;padding:6px 6px}
+textarea.inp{width:100%;min-height:110px;resize:vertical;line-height:1.6}
+.fld{display:block;margin:0 0 10px}
+.fld>span{display:block;font-weight:800;font-size:13px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.ck{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.ck input{width:18px;height:18px;accent-color:var(--a)}
+.xbtn{width:30px;height:30px;border-radius:50%;color:var(--muted);font-weight:900;flex:none}
+.xbtn:hover{background:#ffe3e7;color:var(--r)}
+.note{background:var(--a3);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+.warnbox{background:#fff3e0;color:#8a4b00;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+@media (prefers-color-scheme:dark){.warnbox{background:#3a2a12;color:#ffcf8a}}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.badge.on{background:var(--a3);color:var(--a2);border-color:transparent}
+.tblw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table.t{border-collapse:collapse;width:100%;background:var(--card)}
+.t th,.t td{border:1px solid var(--line);padding:5px 8px;font-size:14px;vertical-align:middle}
+.t th{background:var(--bg);font-size:13px;text-align:left}
+.t td.n,.t th.n{text-align:center}
+.t input.inp{padding:4px 6px;border-radius:8px}
+.empty{padding:28px 10px;text-align:center;color:var(--muted);font-weight:700}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 14px}
+.stat>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:800}
+footer{margin-top:20px;text-align:center}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--card);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,30,.45)}
+.dlg-h{padding:14px 18px;font-weight:900;font-size:17px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.dlg-b{padding:14px 18px;max-height:70vh;overflow:auto}
+.dlg-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,120px);background:#1f2a30;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;transition:transform .25s;z-index:99;display:flex;gap:10px;align-items:center;max-width:92vw}
+#toast.on{transform:translate(-50%,0)}
+#toast button{color:#9ee7ff;font-weight:900}
+#print{display:none}
+@media print{
+  body{background:#fff}
+  .wrap,dialog,#toast{display:none!important}
+  #print{display:block;color:#000;font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif}
+}
+@media (max-width:560px){.card{padding:14px 12px}.logo{font-size:19px}}
+
+/* ===== このアプリ ===== */
+.hs{display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:12px;align-items:start}
+@media(max-width:900px){.hs{grid-template-columns:1fr}}
+.hs>*{min-width:0}
+.mono{font-family:ui-monospace,Menlo,monospace}
+#lines{font-family:ui-monospace,Menlo,monospace;font-size:18px;line-height:1.9;min-height:260px}
+.pin{font-size:20px;font-family:ui-monospace,Menlo,monospace}
+.ln{display:grid;grid-template-columns:30px 30px 1fr;gap:6px;align-items:start;padding:7px 4px;border-bottom:1px solid var(--line)}
+.ln .ic{font-size:20px;font-weight:900;text-align:center}
+.ln .tx{font-size:18px;font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+.ln .ms{grid-column:3;font-size:13.5px;color:var(--muted)}
+.ln.ok .ic{color:#16a34a}.ln.ng{background:#fef2f2}.ln.ng .ic{color:#dc2626}.ln.after{opacity:.55}.ln.er .ic{color:#d97706}
+.ln.ng .ms{color:#b91c1c;font-weight:700}
+.why{background:#fff7ed;border:2px solid #fdba74;border-radius:12px;padding:8px 12px;margin-top:6px;color:#9a3412;font-weight:800;font-size:14px}
+.sol{font-size:18px;font-family:ui-monospace,Menlo,monospace;line-height:2}
+.lvl button{min-width:90px}
+</style>
+<style id="lesson-theme" media="screen">
+/* 等式の天びん */
+:root{--a:#2f5294;--paper:#e5eaf5;--ink:#283d69;--gold:#ffcf70;--rad:2px;--shadow:none;--line:#cad4d6;--muted:#455664;--text:#202c34;--bg:#f1f4f5;--card:#fff;--line2:#95a4aa;--a2:color-mix(in srgb,var(--a) 82%,black);--a3:color-mix(in srgb,var(--a) 12%,white)}
+html,body{min-height:100vh;background-color:var(--paper);background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2IiBmaWxsPSJub25lIiBzdHJva2U9IiMyODNkNjkyOSIgY29sb3I9IiMyODNkNjkyOSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0wIDBIMzZWMzZIMFoiLz48L3N2Zz4=")}
+header.top{position:relative;background:var(--ink);box-shadow:0 0 0 14px var(--ink);margin-bottom:0;isolation:isolate}
+header.top::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDQ4IDQ4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmNmNzAiIGNvbG9yPSIjZmZjZjcwIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjQgNXYzNk0xMyA0MmgyMk01IDEyaDM4TTEwIDEyTDMgMjhoMTR6TTM4IDEybC03IDE2aDE0eiIvPjwvc3ZnPg==") 57% 55%/58px 58px no-repeat;opacity:.19;z-index:-1;pointer-events:none}
+header.top .logo{color:#fff;font-family:var(--font)}
+header.top .logo small{color:#ffcf70;font-family:var(--font)}
+header.top .logo .ic{background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDQ4IDQ4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmNmNzAiIGNvbG9yPSIjZmZjZjcwIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjQgNXYzNk0xMyA0MmgyMk01IDEyaDM4TTEwIDEyTDMgMjhoMTR6TTM4IDEybC03IDE2aDE0eiIvPjwvc3ZnPg==") center/38px 38px no-repeat;color:transparent;font-size:0}
+.top .hdr-r .btn,.top .hdr-r .chip,.top .hdr-r button:not(.zm-badge){background:#fff;color:var(--ink);box-shadow:none}
+.top .hdr-r .btn.main{background:var(--gold);color:var(--ink)}
+.top .hdr-r .muted,.top .hdr-r>span:not(.badge){color:white}
+nav.tabs{position:relative;box-shadow:0 2px var(--gold);background:var(--ink)}
+nav.tabs button{border-radius:2px 2px 0 0;border-color:transparent;background:transparent;color:white}
+nav.tabs button.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.card h2,.lbl{font-family:var(--font)}
+.card h2{color:var(--ink)}
+.card .inp,.card .btn,.card .chip,.card .seg,.card .seg button{border-radius:2px}
+.card .btn.main{box-shadow:none}
+footer.small{background:var(--card);outline:5px solid var(--card);border-radius:3px}
+:focus-visible{outline:3px solid #cf5214;outline-offset:2px}
+@media(min-width:780px){header.top::before{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmNmNzAiIGNvbG9yPSIjZmZjZjcwIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTAgMEgzNlYzNkgwWiIvPjwvc3ZnPg==");background-position:center center;background-size:auto;background-repeat:repeat;clip-path:inset(0 30% 0 34%)}}
+.mono{font-family:Menlo,monospace}.ln{border-left:4px solid #9aaace}.card{border-radius:0}#lines{background:#fffdf2}
+nav.tabs button.on{background:white;color:var(--ink);border-color:white;box-shadow:inset 0 -4px var(--gold)}.card h2{border-left:0;box-shadow:-4px 0 var(--a);text-indent:7px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" id="logo"><div class="ic">＝</div><div>ホウテイシキステップ<small>方程式の途中式チェック</small></div></div>
+    <div class="hdr-r" id="hdrR"></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="main"></main>
+  <footer class="small muted">データはこの端末（ブラウザ）の中だけに保存され、どこにも送信されません。ときどき「バックアップ」から書き出しを。</footer>
+</div>
+<div id="print"></div>
+<dialog id="dlg"></dialog>
+<div id="toast"><span id="toastMsg"></span><button id="toastBtn" class="hide"></button></div>
+<script>
+'use strict';
+/* ===== 共通の道具（_app-shell/base.js から入れたもの） ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const sum=a=>a.reduce((x,y)=>x+(+y||0),0);
+const pad2=n=>String(n).padStart(2,'0');
+const WD='日月火水木金土';
+const ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const jpD=s=>{if(!s)return '';const d=parseD(s);return `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`};
+let toastT;
+function toast(msg,btn,fn){const t=$('#toast');$('#toastMsg').textContent=msg;const b=$('#toastBtn');
+  if(btn){b.textContent=btn;b.classList.remove('hide');b.onclick=()=>{t.classList.remove('on');fn&&fn()}}else b.classList.add('hide');
+  t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),btn?6000:2200)}
+function download(name,text,type='application/json'){const blob=text instanceof Blob?text:new Blob([text],{type:type+';charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function csvCell(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function downloadCSV(name,rows){download(name,'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv')}
+function pickFile(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept||'';
+  i.onchange=()=>{const f=i.files[0];if(!f)return res(null);const r=new FileReader();r.onload=()=>res({name:f.name,text:r.result});r.readAsText(f)};i.click()})}
+/* ダイアログ：html を出して、ボタンの data-v を返す */
+function dialogOpen(title,body,buttons=[['閉じる','ghost','close']],onOpen){
+  return new Promise(res=>{const d=$('#dlg');
+    d.innerHTML=`<div class="dlg-h">${title}</div><div class="dlg-b">${body}</div><div class="dlg-f">${buttons.map(([t,c,v])=>`<button class="btn ${c}" data-v="${v}">${t}</button>`).join('')}</div>`;
+    d.onclick=e=>{const b=e.target.closest('[data-v]');if(b&&b.parentElement.classList.contains('dlg-f')){const bi=[...b.parentElement.children].indexOf(b);const v=buttons[bi]&&buttons[bi][2]!==undefined?buttons[bi][2]:b.dataset.v;const data={};$$('[name]',d).forEach(el=>data[el.name]=el.type==='checkbox'?el.checked:el.value);d.close();res({v,data})}};
+    d.oncancel=()=>res({v:'close',data:{}});
+    d.showModal();onOpen&&onOpen(d)})}
+async function confirmBox(msg,ok='OK',cls='main'){const r=await dialogOpen('確認',`<div style="white-space:pre-wrap;font-weight:700">${esc(msg)}</div>`,[['やめる','ghost','no'],[ok,cls,'yes']]);return r.v==='yes'}
+/* 印刷：#print に html を入れて印刷 */
+function printHTML(html,page='A4 portrait',margin='10mm'){
+  $('#print').innerHTML=html;let st=$('#pagecss');if(!st){st=document.createElement('style');st.id='pagecss';document.head.appendChild(st)}
+  st.textContent=`@page{size:${page};margin:${margin}}`;setTimeout(()=>window.print(),80)}
+/* 名簿の貼り付けを1行1人に（番号・タブ・カンマ区切りでもOK） */
+function parseRoster(text){return String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map((l,i)=>{
+  const cells=l.split(/\t|,|，/).map(s=>s.trim()).filter(Boolean);let no='',name=cells[0]||'';
+  if(cells.length>=2&&/^\d+$/.test(cells[0])){no=cells[0];name=cells[1]}else{const m=l.match(/^(\d+)[\s.．、:：]+(.+)$/);if(m){no=m[1];name=m[2].trim()}}
+  return {no:no||String(i+1),name}}).filter(r=>r.name)}
+function registerSW(){if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+/* ===== このアプリ ===== */
+// ===== 数式の部品（分数・式の読み取り・多項式） =====
+const M=(()=>{
+ const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+ class F{constructor(n,d=1){if(!Number.isFinite(n)||!Number.isFinite(d)||d===0)throw new Error('0でわっています');if(!Number.isInteger(n)||!Number.isInteger(d)){const k=1e9;n=Math.round(n*k);d=Math.round(d*k)}if(d<0){n=-n;d=-d}const g=gcd(n,d);this.n=n/g;this.d=d/g;if(this.n===0)this.n=0}
+  add(o){o=fr(o);return new F(this.n*o.d+o.n*this.d,this.d*o.d)} sub(o){o=fr(o);return new F(this.n*o.d-o.n*this.d,this.d*o.d)}
+  mul(o){o=fr(o);return new F(this.n*o.n,this.d*o.d)} div(o){o=fr(o);if(o.n===0)throw new Error('0でわっています');return new F(this.n*o.d,this.d*o.n)}
+  neg(){return new F(-this.n,this.d)} abs(){return new F(Math.abs(this.n),this.d)} eq(o){o=fr(o);return this.n===o.n&&this.d===o.d}
+  pow(k){if(!Number.isInteger(k))throw new Error('累乗の指数は整数で');let r=new F(1);const b=k<0?new F(this.d,this.n):this;for(let i=0;i<Math.abs(k);i++)r=r.mul(b);return r}
+  get v(){return this.n/this.d} isInt(){return this.d===1} isZero(){return this.n===0} sign(){return Math.sign(this.n)}
+  toString(){return this.d===1?String(this.n):`${this.n}/${this.d}`}
+  html(){if(this.d===1)return this.n<0?'−'+(-this.n):String(this.n);return `${this.n<0?'−':''}<span class="fr"><span>${Math.abs(this.n)}</span><span>${this.d}</span></span>`}}
+ const fr=x=>x instanceof F?x:new F(x);
+ // 文字のそろえ（全角・いろいろなマイナス・×÷・²³）
+ function norm(s){return String(s||'').replace(/²/g,'^2').replace(/³/g,'^3').normalize('NFKC').replace(/[−ー–—‐－]/g,'-').replace(/[×✕·・]/g,'*').replace(/÷/g,'/').replace(/\*\*/g,'^').replace(/\s+/g,'')}
+ function tokens(s){s=norm(s);const T=[];let i=0;while(i<s.length){const c=s[i];
+   if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const t=s.slice(i,j);if((t.match(/\./g)||[]).length>1)throw new Error('数の書き方がおかしい: '+t);T.push({k:'n',v:t});i=j;continue}
+   if(/[a-zA-Z]/.test(c)){T.push({k:'v',v:c});i++;continue}
+   if('+-*/^()'.includes(c)){T.push({k:c});i++;continue}
+   if('[{'.includes(c)){T.push({k:'('});i++;continue} if(']}'.includes(c)){T.push({k:')'});i++;continue}
+   throw new Error(`「${c}」は使えません`)}return T}
+ function decF(t){if(!t.includes('.'))return new F(+t);const [a,b]=t.split('.');return new F(+(a+b||0),10**b.length)}
+ function parse(s){const T=tokens(s);let p=0;if(!T.length)throw new Error('式が空です');
+   const peek=()=>T[p],eat=k=>{if(T[p]&&T[p].k===k){p++;return true}return false};
+   function expr(){let a=term();while(peek()&&(peek().k==='+'||peek().k==='-')){const o=T[p++].k;const b=term();a={t:o,a,b}}return a}
+   function term(){let a=unary();for(;;){const q=peek();if(!q)break;if(q.k==='*'||q.k==='/'){p++;const b=unary();a={t:q.k,a,b};continue}
+     if(q.k==='n'||q.k==='v'||q.k==='('){const b=power();a={t:'*',a,b,imp:1};continue}break}return a}
+   function unary(){if(eat('-'))return {t:'neg',a:unary()};if(eat('+'))return unary();return power()}
+   function power(){const a=prim();if(eat('^')){const b=unary();return {t:'^',a,b}}return a}
+   function prim(){const q=T[p++];if(!q)throw new Error('式が途中で終わっています');if(q.k==='n')return {t:'n',v:decF(q.v),s:q.v};if(q.k==='v')return {t:'v',v:q.v};
+     if(q.k==='('){const a=expr();if(!eat(')'))throw new Error('かっこが閉じていません');return {t:'()',a}}throw new Error(`「${q.k}」の位置がおかしい`)}
+   const r=expr();if(p<T.length)throw new Error(`「${T[p].k==='n'||T[p].k==='v'?T[p].v:T[p].k}」の位置がおかしい`);return r}
+ function num(a,env={}){switch(a.t){case 'n':return a.v.v;case 'v':if(!(a.v in env))throw new Error(`${a.v} の値がありません`);return env[a.v];
+   case '+':return num(a.a,env)+num(a.b,env);case '-':return num(a.a,env)-num(a.b,env);case '*':return num(a.a,env)*num(a.b,env);case '/':return num(a.a,env)/num(a.b,env);
+   case '^':return Math.pow(num(a.a,env),num(a.b,env));case 'neg':return -num(a.a,env);case '()':return num(a.a,env)}}
+ function vars(a,set=new Set()){if(a.t==='v')set.add(a.v);for(const k of ['a','b'])if(a[k])vars(a[k],set);return set}
+ // 多項式：{key:{c:F,m:{x:2}}}
+ const mkey=m=>Object.keys(m).filter(k=>m[k]).sort().map(k=>m[k]===1?k:k+'^'+m[k]).join('*');
+ const P={const:c=>{c=fr(c);return c.isZero()?{}:{'':{c,m:{}}}},var:v=>({[v]:{c:new F(1),m:{[v]:1}}}),
+  add(p,q){const r={};for(const s of [p,q])for(const k in s){const c=r[k]?r[k].c.add(s[k].c):s[k].c;if(c.isZero())delete r[k];else r[k]={c,m:s[k].m}}return r},
+  neg(p){const r={};for(const k in p)r[k]={c:p[k].c.neg(),m:p[k].m};return r},
+  mul(p,q){let r={};for(const a in p)for(const b in q){const m={...p[a].m};for(const v in q[b].m)m[v]=(m[v]||0)+q[b].m[v];r=P.add(r,{[mkey(m)]:{c:p[a].c.mul(q[b].c),m}})}return r},
+  scale(p,c){return P.mul(p,P.const(c))},
+  pow(p,k){let r=P.const(1);for(let i=0;i<k;i++)r=P.mul(r,p);return r},
+  isConst(p){const k=Object.keys(p);return !k.length||(k.length===1&&k[0]==='')},cval(p){return p['']?p[''].c:new F(0)},
+  eq(p,q){const d=P.add(p,P.neg(q));return !Object.keys(d).length},
+  deg(p,v){let d=-Infinity;for(const k in p){const m=p[k].m;const t=v?(m[v]||0):Object.values(m).reduce((s,x)=>s+x,0);if(t>d)d=t}return d===-Infinity?0:d},
+  coef(p,v,k){let c=new F(0);for(const key in p){const m=p[key].m;if((m[v]||0)===k&&Object.keys(m).filter(x=>m[x]).every(x=>x===v))c=c.add(p[key].c)}return c},
+  terms(p){const vs=[...new Set(Object.values(p).flatMap(t=>Object.keys(t.m)))].sort();return Object.values(p).sort((a,b)=>{const da=Object.values(a.m).reduce((s,x)=>s+x,0),db=Object.values(b.m).reduce((s,x)=>s+x,0);if(da!==db)return db-da;for(const v of vs){const d=(b.m[v]||0)-(a.m[v]||0);if(d)return d}return 0})}};
+ function toPoly(a){switch(a.t){case 'n':return P.const(a.v);case 'v':return P.var(a.v);case '+':return P.add(toPoly(a.a),toPoly(a.b));case '-':return P.add(toPoly(a.a),P.neg(toPoly(a.b)));
+   case '*':return P.mul(toPoly(a.a),toPoly(a.b));case 'neg':return P.neg(toPoly(a.a));case '()':return toPoly(a.a);
+   case '/':{const d=toPoly(a.b);if(!P.isConst(d))throw new Error('文字の式でわる形は扱えません');const c=P.cval(d);if(c.isZero())throw new Error('0でわっています');return P.scale(toPoly(a.a),new F(1).div(c))}
+   case '^':{const e=toPoly(a.b);if(!P.isConst(e))throw new Error('指数は数で');const k=P.cval(e);if(!k.isInt()||k.n<0||k.n>12)throw new Error('指数は0〜12の整数で');const b=toPoly(a.a);return P.pow(b,k.n)}}}
+ const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+ const sup=n=>String(n).split('').map(c=>SUP[c]||c).join('');
+ function monoStr(m,html){return Object.keys(m).filter(k=>m[k]).sort().map(k=>m[k]===1?k:(html?`${k}<sup>${m[k]}</sup>`:k+sup(m[k]))).join('')}
+ // 多項式の表示（plain:「x²−3x+2」、html: 分数も縦に）
+ function pstr(p,html=false,order){const ts=order?order(P.terms(p)):P.terms(p);if(!ts.length)return '0';let s='';ts.forEach((t,i)=>{const ms=monoStr(t.m,html);const c=t.c;const neg=c.sign()<0;const a=c.abs();
+   let cs=ms&&a.eq(1)?'':(html?a.html():a.toString());if(!html&&ms&&!a.isInt())cs=`${a}`;s+=(i===0?(neg?(html?'−':'-'):''):(neg?(html?' − ':' - '):' + '))+cs+ms});return s}
+ return {F,fr,gcd,norm,parse,num,vars,toPoly,P,pstr,sup,
+  poly:s=>toPoly(parse(s)),
+  // 式どうしが同じか（多項式として）
+  same(s1,s2){try{return P.eq(toPoly(parse(s1)),toPoly(parse(s2)))}catch(e){return false}},
+  // 数値で同じか（文字でわる式も）
+  sameNum(s1,s2,vs=['x']){try{const a=parse(s1),b=parse(s2);for(let t=0;t<8;t++){const env={};vs.forEach(v=>env[v]=1.37+t*0.71+(v.charCodeAt(0)%7)*0.13);const x=num(a,env),y=num(b,env);if(!Number.isFinite(x)||!Number.isFinite(y)||Math.abs(x-y)>1e-7*(1+Math.abs(x)))return false}return true}catch(e){return false}}};
+})();
+
+const KEY='note-houteishiki-step.v1';
+const DEMO={prob:'3(x-2)=x+4',lines:'3x-6=x+4\n3x-x=4-6\n2x=-2\nx=-1'};
+function defaults(){return {v:1,tab:'chk',prob:DEMO.prob,lines:DEMO.lines,lv:2,hist:[]}}
+let S=defaults();
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1)S={...defaults(),...j}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const {F,P}=M;
+const EPS=1e-9,same=(a,b)=>Math.abs(a-b)<EPS*(1+Math.abs(a));
+// √ と ± をあつかう（答えの行用）
+function sqrtify(s){let out='',i=0;while(i<s.length){if(s[i]==='√'){i++;if(s[i]==='('){let d=0,j=i;for(;j<s.length;j++){if(s[j]==='(')d++;else if(s[j]===')'){d--;if(!d)break}}out+='(('+sqrtify(s.slice(i+1,j))+')^0.5)';i=j+1}else{let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;out+='('+s.slice(i,j)+'^0.5)';i=j}}else out+=s[i++]}return out}
+function pmExpand(s){const k=s.indexOf('±');if(k<0)return [s];return [...pmExpand(s.slice(0,k)+'+'+s.slice(k+1)),...pmExpand(s.slice(0,k)+'-'+s.slice(k+1))]}
+function constVals(s){s=String(s).replace(/²/g,'^2').normalize('NFKC').replace(/ルート/g,'√').replace(/\+-|\+−/g,'±');const vs=[];for(const t of pmExpand(s)){const a=M.parse(sqrtify(t));if(M.vars(a).size)throw new Error('文字が残っています');const v=M.num(a);if(!Number.isFinite(v))throw new Error('値になりません');vs.push(v)}return vs}
+// 解の集合
+function solvePoly(p,v){const vs=[...new Set(Object.values(p).flatMap(t=>Object.keys(t.m).filter(k=>t.m[k])))];if(vs.some(x=>x!==v))throw new Error(`文字が ${vs.join('・')} の2種類以上あります`);
+ const d=P.deg(p,v);const c=k=>P.coef(p,v,k);
+ if(!Object.keys(p).length)return {all:true};if(d===0)return {none:true,why:'x が消えて、成り立たない式'};
+ if(d===1){const x=c(0).neg().div(c(1));return {vals:[x.v],ex:[x.toString()]}}
+ if(d===2){const a=c(2),b=c(1),cc=c(0);const D=b.mul(b).sub(a.mul(cc).mul(4));if(D.v<-EPS)return {none:true,why:'解なし（2乗して負になる）'};
+  const sq=fsqrt(D);if(sq){const r1=b.neg().add(sq).div(a.mul(2)),r2=b.neg().sub(sq).div(a.mul(2));const r=r1.eq(r2)?[r1]:[r1,r2].sort((x,y)=>y.v-x.v);return {vals:r.map(x=>x.v),ex:r.map(x=>x.toString())}}
+  const dv=Math.sqrt(D.v);return {vals:[(-b.v+dv)/(2*a.v),(-b.v-dv)/(2*a.v)],ex:[irr(a,b,cc)]}}
+ if(d>2){const r=numRoots(p,v);return {vals:r,ex:r.map(x=>String(Math.round(x*1e6)/1e6))}}}
+function fsqrt(f){if(f.n<0)return null;const a=Math.round(Math.sqrt(f.n)),b=Math.round(Math.sqrt(f.d));return a*a===f.n&&b*b===f.d?new F(a,b):null}
+function irr(a,b,c){const L=[a,b,c].reduce((s,x)=>s*x.d/M.gcd(s,x.d),1);let [A,B,C]=[a,b,c].map(x=>x.n*(L/x.d));if(A<0){A=-A;B=-B;C=-C}const D=B*B-4*A*C;let k=1,m=D;for(let i=2;i*i<=m;i++)while(m%(i*i)===0){m/=i*i;k*=i}
+ let num1=-B,num2=k,den=2*A;const g=M.gcd(M.gcd(Math.abs(num1)||den,num2),den);num1/=g;num2/=g;den/=g;const r=`${num2===1?'':num2}√${m}`;const top=num1?`${num1}±${r}`:`±${r}`;return den===1?`x=${top}`:num1?`x=(${top})/${den}`:`x=±${num2===1?'':num2}√${m}/${den}`}
+function numRoots(p,v){const f=x=>{let s=0;for(const k in p)s+=p[k].c.v*x**(p[k].m[v]||0);return s};const r=[];let px=-100,pf=f(px);for(let i=1;i<=40000;i++){const x=-100+i*0.005,fx=f(x);if(pf===0)r.push(px);else if(pf*fx<0){let a=px,b=x;for(let t=0;t<60;t++){const m=(a+b)/2;if(f(a)*f(m)<=0)b=m;else a=m}r.push((a+b)/2)}px=x;pf=fx}return r}
+function setEq(A,B){if(A.all||B.all)return !!(A.all&&B.all);if(A.none||B.none)return !!(A.none&&B.none);const a=[...A.vals].sort((x,y)=>x-y),b=[...B.vals].sort((x,y)=>x-y);
+ const ua=a.filter((x,i)=>i===0||!same(x,a[i-1])),ub=b.filter((x,i)=>i===0||!same(x,b[i-1]));return ua.length===ub.length&&ua.every((x,i)=>same(x,ub[i]))}
+const setS=A=>A.all?'すべての数':A.none?'解なし':A.ex&&A.ex.length===1&&/√/.test(A.ex[0])?`${A.ex[0].replace(/^x=/,'')}（≒ ${A.vals.map(x=>fmtV(x)).join(', ')}）`:A.vals.map(x=>fmtV(x)).join(', ');
+function fmtV(x){const r=Math.round(x);if(same(x,r))return String(r);for(let d=2;d<=60;d++){const n=Math.round(x*d);if(same(x,n/d))return `${n}/${d}`}return String(Math.round(x*1000)/1000)}
+// 1行を読む
+function splitTop(ast){const out=[];(function go(a,s){if(a.t==='+'){go(a.a,s);go(a.b,s)}else if(a.t==='-'){go(a.a,s);go(a.b,-s)}else if(a.t==='neg'&&s){go(a.a,-s)}else out.push({s,a})})(ast,1);return out}
+function readLine(raw,v){let s=String(raw||'').trim();if(!s)return null;s=s.replace(/²/g,'^2').replace(/³/g,'^3').normalize('NFKC').replace(/ルート/g,'√').replace(/または|or|、|;|；/gi,',').replace(/≠/g,'!=');
+ const parts=s.split(',').map(x=>x.trim()).filter(Boolean);
+ // 答えの形？ x=○ , ○
+ const ans=[];let isAns=true;
+ for(const p of parts){const m=p.split('=');if(m.length===2&&M.norm(m[0])===v){try{ans.push(...constVals(m[1]))}catch(e){isAns=false;break}}else if(m.length===1&&ans.length){try{ans.push(...constVals(m[0]))}catch(e){isAns=false;break}}else{isAns=false;break}}
+ if(isAns&&ans.length)return {kind:'ans',set:{vals:ans,ex:ans.map(fmtV)},raw};
+ if(parts.length>1&&parts.every(p=>p.split('=').length===2)){let vals=[];for(const p of parts){const [l,r]=p.split('=');const st=solvePoly(P.add(M.poly(l),P.neg(M.poly(r))),v);if(st.vals)vals=vals.concat(st.vals)}return {kind:'multi',set:{vals},raw}}
+ const sides=s.split('=');if(sides.length!==2)throw new Error(sides.length<2?'「＝」がありません':'「＝」が2つ以上あります');if(!sides[0].trim()||!sides[1].trim())throw new Error('＝の左か右が空です');
+ const La=M.parse(sides[0]),Ra=M.parse(sides[1]);const L=M.toPoly(La),R=M.toPoly(Ra);const set=solvePoly(P.add(L,P.neg(R)),v);return {kind:'eq',set,L,R,La,Ra,raw}}
+// まちがいの原因をさがす
+function termPolys(ast){return splitTop(ast).map(t=>({p:t.s<0?P.neg(M.toPoly(t.a)):M.toPoly(t.a),a:t.a,s:t.s}))}
+function sumP(ts){return ts.reduce((s,t)=>P.add(s,t.p),{})}
+const showP=p=>M.pstr(p).replace(/ /g,'');
+function diagnose(prev,cur,v,orig){const out=[];if(!prev||prev.kind!=='eq')return out;const target=cur.set;
+ const test=(L,R,msg)=>{try{const st=solvePoly(P.add(L,P.neg(R)),v);if(setEq(st,target)&&!setEq(st,prev.set))out.push(msg)}catch(e){}};
+ const Lt=termPolys(prev.La),Rt=termPolys(prev.Ra);
+ // 1) 移項の符号
+ Lt.forEach((t,i)=>test(sumP(Lt.filter((_,j)=>j!==i)),P.add(sumP(Rt),t.p),`移項するときに符号を変え忘れていませんか？（左辺の「${showP(t.p)}」を右辺へ）`));
+ Rt.forEach((t,i)=>test(P.add(sumP(Lt),t.p),sumP(Rt.filter((_,j)=>j!==i)),`移項するときに符号を変え忘れていませんか？（右辺の「${showP(t.p)}」を左辺へ）`));
+ // 2) 項ごとのまちがい
+ const den=[...Lt,...Rt].reduce((s,t)=>{for(const k in t.p)s=s*t.p[k].c.d/M.gcd(s,t.p[k].c.d);return s},1);
+ const variants=t=>{const vs=[];const a=t.a;
+  // かっこの中の一部だけにかけた
+  let c=null,inner=null;if(a.t==='*'){if(a.b.t==='()'&&P.isConst(M.toPoly(a.a))){c=P.cval(M.toPoly(a.a));inner=a.b.a}else if(a.a.t==='()'&&P.isConst(M.toPoly(a.b))){c=P.cval(M.toPoly(a.b));inner=a.a.a}}
+  if(inner){const u=termPolys(inner);if(u.length>1){const sg=new F(t.s);const w=P.add(P.scale(u[0].p,c.mul(sg)),P.scale(sumP(u.slice(1)),sg));vs.push([w,`かっこをはずすとき、かっこの中の全部の項に ${c} をかけていますか？`]);
+   if(c.mul(sg).sign()<0){const w2=P.add(P.scale(u[0].p,c.mul(sg)),P.scale(sumP(u.slice(1)),c.mul(sg).neg()));vs.push([w2,'かっこの前が負の数のとき、かっこの中のうしろの項の符号も変わります']);}}}
+  // −( … ) のうしろの符号
+  const ms=P.terms(t.p);if(t.s<0&&ms.length>1&&!inner){const fixed=ms.reduce((s,m,i)=>P.add(s,{[i]:{c:i===0?m.c:m.c.neg(),m:m.m}}),{});const norm=Object.values(fixed).reduce((s,m)=>P.add(s,P.mul(P.const(m.c),Object.keys(m.m).reduce((q,k)=>P.mul(q,P.pow(P.var(k),m.m[k])),P.const(1)))),{});vs.push([norm,'ひく（−）のうしろのかっこ・分数では、2つめ以降の項の符号も変わります（分子にかっこをつけて考える）'])}
+  if(den>1)vs.push([P.scale(t.p,new F(1,den)),`分母をはらうとき、「${showP(t.p)}」にも ${den} をかけ忘れていませんか？`]);
+  return vs};
+ const both=[...Lt.map((t,i)=>['L',i,t]),...Rt.map((t,i)=>['R',i,t])];
+ for(const [side,i,t] of both)for(const [w,msg] of variants(t)){const L=side==='L'?P.add(sumP(Lt.filter((_,j)=>j!==i)),w):sumP(Lt);const R=side==='R'?P.add(sumP(Rt.filter((_,j)=>j!==i)),w):sumP(Rt);test(L,R,msg)}
+ // 3) さいごの わり算
+ if(cur.kind==='ans'&&prev.set.vals&&prev.set.vals.length===1&&cur.set.vals.length===1){const x=cur.set.vals[0],ok=prev.set.vals[0];const pl=P.add(prev.L,P.neg(prev.R));const a=P.coef(pl,v,1).v,b=-P.coef(pl,v,0).v;
+  if(same(x,-ok))out.push('符号（＋と−）が逆になっていませんか？');
+  if(a&&b&&same(x,a/b))out.push(`わる数とわられる数が逆です。${fmtV(a)}${v} = ${fmtV(b)} なら ${v} = ${fmtV(b)}÷${fmtV(a)}`);
+  if(a&&same(x,b-a))out.push(`両辺から ${fmtV(a)} をひくのではなく、両辺を ${fmtV(a)} でわります`);
+  if(a&&same(x,b*a))out.push(`かけるのではなく、両辺を ${fmtV(a)} でわります`)}
+ // 4) 二次方程式の解の数
+ if(prev.set.vals&&target.vals&&prev.set.vals.length===2){const miss=prev.set.vals.filter(x=>!target.vals.some(y=>same(x,y)));const extra=target.vals.filter(x=>!prev.set.vals.some(y=>same(x,y)));
+  if(miss.length===1&&!extra.length){if(same(miss[0],0))out.push(`両辺を ${v} でわると、${v}=0 の解がなくなります。${v} でわらずに因数分解を`);else if(same(prev.set.vals[0],-prev.set.vals[1]))out.push('平方根をとるときは ± を忘れずに（解は2つ）');else out.push(`解が1つ足りません（${fmtV(miss[0])} も解）`)}}
+ return [...new Set(out)]}
+function analyse(){const v=probVar();const res={rows:[],firstNG:-1,err:null,v};let base;
+ try{base=readLine(S.prob,v);if(!base||base.kind!=='eq')throw new Error('問題は「〜＝〜」の方程式で入れてください')}catch(e){res.err=e.message;return res}res.base=base;
+ let prevOK=base;const ls=String(S.lines).split(/\n/);
+ ls.forEach((raw,i)=>{if(!raw.trim())return;const row={i,raw};try{const L=readLine(raw,v);row.L=L;row.ok=setEq(L.set,base.set);
+   if(!row.ok&&res.firstNG>=0){const pr=res.rows.filter(x=>x.L).at(-1);if(pr&&setEq(pr.L.set,L.set))row.follow=true}
+   if(!row.ok&&res.firstNG<0){res.firstNG=res.rows.length;row.why=diagnose(prevOK,L,v,base)}if(row.ok&&res.firstNG<0)prevOK=L}catch(e){row.err=e.message}res.rows.push(row)});
+ return res}
+function probVar(){try{const vs=[...M.vars(M.parse(String(S.prob).split('=')[0]+'+'+(String(S.prob).split('=')[1]||'0')))];return vs.includes('x')?'x':(vs[0]||'x')}catch(e){return 'x'}}
+// 模範の解き方
+function model(){const v=probVar();let b;try{b=readLine(S.prob,v)}catch(e){return null}if(!b||b.kind!=='eq')return null;const st=[];const D=P.add(b.L,P.neg(b.R));const deg=P.deg(D,v);
+ const fmtEq=(L,R)=>`${M.pstr(L).replace(/ /g,'')}=${M.pstr(R).replace(/ /g,'')}`;
+ const den=[b.L,b.R].reduce((s,p)=>{for(const k in p)s=s*p[k].c.d/M.gcd(s,p[k].c.d);return s},1);let L=b.L,R=b.R;
+ if(den>1){L=P.scale(L,den);R=P.scale(R,den);st.push([fmtEq(L,R),`両辺に ${den} をかけて分母をはらう`])}
+ else if(/\(/.test(S.prob)){st.push([fmtEq(L,R),'かっこをはずす（分配法則）'])}
+ if(deg<=1){const a1=P.coef(L,v,1),b1=P.coef(L,v,0),a2=P.coef(R,v,1),b2=P.coef(R,v,0);const A=a1.sub(a2),B=b2.sub(b1);
+  const lhs=[a1.isZero()?'':`${t1(a1)}${v}`,a2.isZero()?'':`${t1(a2.neg(),true)}${v}`].filter(Boolean).join('')||'0';const rhs=[b2.isZero()?'':b2.toString(),b1.isZero()?'':sg(b1.neg())].filter(Boolean).join('')||'0';
+  if(!(a2.isZero()&&b1.isZero()))st.push([`${lhs}=${rhs.replace(/^\+/,'')}`,`${v} の項を左辺に、数の項を右辺に移項（符号が変わる）`]);
+  if(A.isZero()){st.push([`0=${B}`,B.isZero()?'どんな数でも成り立つ':'成り立たないので、解なし']);return st}
+  st.push([`${t1(A)}${v}=${B}`,'それぞれまとめる']);if(!A.eq(1))st.push([`${v}=${B.div(A)}`,`両辺を ${A} でわる`]);return st}
+ if(deg===2){const a=P.coef(D,v,2),bb=P.coef(D,v,1),c=P.coef(D,v,0);const k=a.n<0?-1:1;const s0=b.set;let A=a.mul(k),B=bb.mul(k),C=c.mul(k);const ll=[A,B,C].reduce((s,x)=>s*x.d/M.gcd(s,x.d),1);A=A.mul(ll);B=B.mul(ll);C=C.mul(ll);
+  const q=P.add(P.add(P.scale(P.pow(P.var(v),2),A),P.scale(P.var(v),B)),P.const(C));st.push([`${M.pstr(q).replace(/ /g,'')}=0`,'右辺を0にして整理']);
+  if(s0.none)return st.concat([['解なし','2乗して負になる数はない']]);
+  if(B.isZero()){st.push([`${v}²=${C.neg().div(A)}`,'x² ＝ 数 の形に']);st.push([`${v}=${s0.ex.length>1?s0.ex.map(x=>x).join(', '):s0.ex[0].replace(/^x=/,'')}`,'平方根をとる（± を忘れずに）']);return st}
+  if(s0.ex.length&&!s0.ex[0].includes('√')){const rs=s0.ex.map(x=>new F(...x.split('/').map(Number)));const fac=rs.map(r=>r.d===1?`(${v}${sg(r.neg())})`:`(${r.d}${v}${sg(new F(-r.n))})`).join('');st.push([`${!A.eq(1)&&rs.every(r=>r.d===1)?A:''}${fac.length?fac:''}${rs.length===1?'²':''}=0`.replace(/\)\(/g,')(').replace('²²','²'),'左辺を因数分解']);st.push([`${v}=${rs.map(r=>r.toString()).join(', ')}`,'AB=0 なら A=0 または B=0']);return st}
+  {const bs=B.sign()<0?`(${B})`:`${B}`,cs=C.sign()<0?`(${C})`:`${C}`;st.push([`${v}=(${B.neg()}±√(${bs}²-4×${A}×${cs}))/(2×${A})`,'解の公式 x = (−b ± √(b²−4ac)) / 2a']);}st.push([s0.ex[0],'√ の中を計算して簡単に']);return st}
+ return st}
+const t1=(a,lead)=>{const s=a.eq(1)?'':a.eq(-1)?'-':a.toString();return lead&&a.sign()>=0?'+'+s:s};const sg=a=>a.sign()<0?a.toString():'+'+a;
+// 練習
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}const nz=(a,b)=>{let x;do x=rnd(a,b);while(!x);return x};
+function gen(lv){const x=nz(-9,9);let s;
+ if(lv===1){const a=nz(-6,6),b=rnd(-12,12);s=`${a}x${sg(new F(b))}=${a*x+b}`}
+ else if(lv===2){let a,c;do{a=nz(-8,8);c=nz(-8,8)}while(a===c);const b=rnd(-12,12),d=a*x+b-c*x;s=`${a}x${sg(new F(b))}=${c}x${sg(new F(d))}`}
+ else if(lv===3){let a,c;do{a=nz(2,5);c=nz(-4,4)}while(a===c);const b=nz(-6,6),e=a*(x+b)-c*x;s=`${a}(x${sg(new F(b))})=${c}x${sg(new F(e))}`}
+ else if(lv===4){const b=[2,3,4,5,6][rnd(0,4)],d=[2,3,4,6][rnd(0,3)];if(b===d)return gen(4);const xx=x;const a=rnd(-5,5),c=rnd(-5,5);const r=new F(xx+a,b).sub(new F(xx+c,d));s=`(x${sg(new F(a))})/${b}-(x${sg(new F(c))})/${d}=${r}`;s=s.replace('x+0','x')}
+ else if(lv===5){const r1=nz(-7,7);let r2=nz(-7,7);s=`x^2${sg(new F(-(r1+r2)))}x${sg(new F(r1*r2))}=0`.replace('+0x','').replace('-0x','').replace(/([+-])1x/,'$1x')}
+ else{let a,b,c,D;do{a=rnd(1,3);b=rnd(-7,7);c=rnd(-6,6);D=b*b-4*a*c}while(D<=0||Number.isInteger(Math.sqrt(D)));s=`${a===1?'':a}x^2${b?sg(new F(b))+'x':''}${c?sg(new F(c)):''}=0`.replace(/([+-])1x/,'$1x')}
+ return s.replace(/\+-/g,'-').replace(/[+-]0(?=$|=)/g,'').replace(/\(x\)/g,'x').replace(/\^2/g,'²').replace(/^1x/,'x').replace(/^-1x/,'-x').replace(/=1x/,'=x').replace(/=-1x/,'=-x')}
+const LV=[[1,'ax+b=c'],[2,'両辺にx'],[3,'かっこ'],[4,'分数'],[5,'2次（因数分解）'],[6,'2次（解の公式）']];
+// 画面
+function render(){$('#tabs').innerHTML=[['chk','途中式チェック'],['ex','練習問題']].map(([k,n])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${n}</button>`).join('');$('#hdrR').innerHTML=`<button class="btn sm ghost" data-act="print">🖨 練習プリント</button>`;(S.tab==='chk'?vChk:vEx)()}
+function vChk(){$('#main').innerHTML=`<div class="hs"><div><div class="card"><h2>問題</h2><input class="inp w100 pin" id="prob" value="${esc(S.prob)}" placeholder="例: 3(x-2)=x+4">
+  <div class="lbl">途中式（1行に1つ）</div><textarea class="inp" id="lines" spellcheck="false" placeholder="3x-6=x+4&#10;3x-x=4+6&#10;2x=10&#10;x=5">${esc(S.lines)}</textarea>
+  <p class="small muted" style="margin:6px 0 0">かけ算は 3x・3(x+1)・3*x、2乗は x^2 か x²、分数は (x+1)/3、√ は √5 か ルート5。答えは「x=5」「x=2, -3」「x=±√5」など。</p>
+  <div class="row" style="margin-top:8px"><button class="btn ghost sm" data-act="clear">途中式を消す</button><button class="btn ghost sm" data-act="model">模範の解き方を見る</button></div></div></div>
+  <div id="out"></div></div>`;out()}
+function out(){const r=analyse();const o=$('#out');if(!o)return;if(r.err){o.innerHTML=`<div class="card"><div class="warnbox">問題：${esc(r.err)}</div></div>`;return}
+ const b=r.base;const last=r.rows.filter(x=>!x.err).at(-1);const done=r.firstNG<0&&last&&last.L.kind==='ans'&&last.ok;
+ o.innerHTML=`<div class="card"><h2>チェック <span class="sub">この方程式の解：${esc(setS(b.set))}</span></h2>
+  <div class="ln ok"><span class="small muted">問</span><span class="ic">＝</span><span class="tx">${esc(S.prob)}</span></div>
+  ${r.rows.map((row,k)=>{const cls=row.err?'er':row.ok?(r.firstNG>=0&&k>r.firstNG?'after':'ok'):(k===r.firstNG?'ng':'after');
+   const msg=row.err?`読めません：${esc(row.err)}`:row.follow?'前の行からの計算は合っています（まちがいを引きついでいます）':row.ok?(row.L.kind==='ans'?'答えの形':`解：${esc(setS(row.L.set))}`):`この行の解は「${esc(setS(row.L.set))}」に変わっています${k===r.firstNG?'（ここでまちがい）':''}`;
+   return `<div class="ln ${cls}"><span class="small muted">${row.i+1}</span><span class="ic">${row.err?'?':row.ok?'✓':row.follow?'→':'✗'}</span><span class="tx">${esc(row.raw)}</span><span class="ms">${msg}${row.why&&row.why.length?row.why.map(w=>`<div class="why">💡 ${esc(w)}</div>`).join(''):(k===r.firstNG?`<div class="why">💡 1つ前の行とくらべて、どこを変えたかを確かめよう</div>`:'')}</span></div>`}).join('')}
+  ${done?`<div class="note" style="margin-top:10px">🎉 最後まで正しく解けています！</div>`:r.firstNG<0&&r.rows.length&&last&&last.L.kind!=='ans'?`<div class="note" style="margin-top:10px">ここまで正しいです。最後は「${r.v}＝○」の形にしよう。</div>`:''}</div>
+  ${b.set.vals?`<div class="card"><h2>検算（もとの式に入れる）</h2>${b.set.vals.slice(0,3).map(x=>{const env={[r.v]:x};let l,rr;try{l=M.num(b.La,env);rr=M.num(b.Ra,env)}catch(e){}return `<div class="small mono">${r.v}=${fmtV(x)} のとき　左辺 ＝ ${fmtV(l)}、右辺 ＝ ${fmtV(rr)} ${same(l,rr)?'✓':'✗'}</div>`}).join('')}</div>`:''}
+  <div id="mdl"></div>`}
+function vEx(){$('#main').innerHTML=`<div class="card"><h2>レベル</h2><div class="seg lvl">${LV.map(([l,n])=>`<button class="${S.lv===l?'on':''}" data-lv="${l}">${n}</button>`).join('')}</div>
+  <div class="row" style="margin-top:10px"><button class="btn main" data-act="one">1問出す → 途中式チェックへ</button></div></div>
+  <div class="card"><h2>この レベルの例（10問）</h2><div class="sol">${Array.from({length:10},()=>gen(S.lv)).map((s,i)=>`<div class="row"><span class="small muted" style="width:24px">${i+1}</span><span>${esc(s)}</span><button class="btn sm ghost" data-use="${esc(s)}">これを解く</button></div>`).join('')}</div></div>
+  ${S.hist.length?`<div class="card"><h2>最近 チェックした問題</h2>${S.hist.slice(-10).reverse().map(h=>`<div class="row small"><span class="mono">${esc(h.p)}</span><span class="${h.ok?'':'muted'}">${h.ok?'✓ 解けた':'途中'}</span></div>`).join('')}</div>`:''}`}
+let T=0;
+const ACT={clear(){S.lines='';save();render()},
+ model(){const st=model();const el=$('#mdl');if(!el)return;el.innerHTML=st?`<div class="card"><h2>模範の解き方</h2><div class="mono" style="font-size:17px">${esc(S.prob)}</div>${st.map(([e,w])=>`<div class="row" style="padding:4px 0;border-top:1px dashed var(--line)"><span class="mono" style="font-size:17px;min-width:200px">${esc(e)}</span><span class="small muted">${esc(w)}</span></div>`).join('')}<p class="small muted">解き方はほかにもあります。</p></div>`:'<div class="card">作れませんでした</div>'},
+ one(){S.prob=gen(S.lv);S.lines='';S.tab='chk';save();render();$('#lines').focus()},
+ print(){const items=[];for(const [l] of LV)for(let i=0;i<(l<=4?3:2);i++)items.push(gen(l));const ans=items.map(p=>{try{return setS(readLine(p,'x').set)}catch(e){return ''}});
+  printHTML(`<div style="font-family:'BIZ UDPGothic',sans-serif"><div style="display:flex;justify-content:space-between;font-size:16pt;font-weight:900;border-bottom:.6mm solid #000;padding-bottom:2mm"><span>方程式　途中式も書こう</span><span style="font-size:12pt">組　番　名前＿＿＿＿＿＿＿＿</span></div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 8mm">${items.map((p,i)=>`<div style="padding:3mm 0;min-height:52mm;border-bottom:.2mm solid #aaa;font-size:13pt"><b>(${i+1})</b> ${esc(p)}<div style="text-align:right;margin-top:38mm">答＿＿＿＿＿＿</div></div>`).join('')}</div>
+   <div style="page-break-before:always;font-size:15pt;font-weight:900">答え</div>${items.map((p,i)=>`<div style="font-size:12pt;padding:1mm 0">(${i+1}) ${esc(p)}　→　x = ${esc(ans[i])}</div>`).join('')}</div>`)}};
+document.addEventListener('click',e=>{const t=e.target;const tb=t.closest('[data-tab]');if(tb){S.tab=tb.dataset.tab;save();render();return}
+ const a=t.closest('[data-act]');if(a&&ACT[a.dataset.act]&&!a.closest('dialog')){ACT[a.dataset.act](a);return}
+ const lv=t.closest('[data-lv]');if(lv){S.lv=+lv.dataset.lv;save();render();return}
+ const u=t.closest('[data-use]');if(u){S.prob=u.dataset.use;S.lines='';S.tab='chk';save();render();$('#lines').focus()}});
+document.addEventListener('input',e=>{if(e.target.id==='prob'||e.target.id==='lines'){S[e.target.id]=e.target.value;clearTimeout(T);T=setTimeout(()=>{save();out();const r=analyse();if(!r.err&&r.rows.length){const h=S.hist;const ok=r.firstNG<0&&r.rows.filter(x=>!x.err).at(-1)?.L?.kind==='ans';const ex=h.find(x=>x.p===S.prob);if(ex)ex.ok=ex.ok||ok;else h.push({p:S.prob,ok});if(h.length>50)h.shift();save()}},250)}});
+$('#logo').onclick=()=>{S.tab='chk';render()};
+load();render();registerSW();
+
+/* バックアップ（このアプリのデータだけを書き出し・読みこみ） */
+(function(){const ft=document.querySelector('footer');if(!ft||ft.querySelector('.bk-btn'))return;
+const seg=location.pathname.split('/').filter(s=>s&&!/\.html?$/.test(s));const slug="note-"+decodeURIComponent(seg[seg.length-1]||'app');
+const mine=k=>k===slug||k.startsWith(slug+'.')||k.startsWith(slug+'-')||k.startsWith(slug+'_');
+const b=document.createElement('button');b.className='btn sm ghost bk-btn';b.textContent='💾 バックアップ';b.style.marginLeft='6px';ft.appendChild(b);
+b.onclick=async()=>{const keys=Object.keys(localStorage).filter(mine);const r=await dialogOpen('バックアップ',`<p>この端末に保存されている「${esc(document.title.split('｜')[0])}」のデータを、ファイルに書き出したり、書き出したファイルからもどしたりできます。</p><p class="small muted">いま保存されているデータ：${keys.length}件。写真など一部のアプリの画像は入りません。</p>`,[['とじる','ghost',0],['ファイルからもどす','',2],['書き出す','main',1]]);
+ if(r.v===1){const data={};keys.forEach(k=>data[k]=localStorage.getItem(k));const d=new Date();download(`${slug}_バックアップ_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`,JSON.stringify({app:slug,at:d.toISOString(),data}))}
+ if(r.v===2){const f=await pickFile('.json,application/json');if(!f)return;let o;try{o=JSON.parse(f.text)}catch(e){toast('読みこめないファイルです');return}if(!o||!o.data||(o.app&&o.app!==slug)){toast('このアプリのバックアップではありません');return}if(!await confirmBox('いまのデータをバックアップの内容に置きかえます。よろしいですか？','もどす'))return;Object.keys(localStorage).filter(mine).forEach(k=>localStorage.removeItem(k));Object.entries(o.data).forEach(([k,v])=>{if(mine(k))localStorage.setItem(k,v)});location.reload()}}})();
+</script>
+<script>/*ZM ぞえもんのマーク*/(function(){if(document.querySelector('.zm-badge,.zm-foot'))return;const I='data:image/webp;base64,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';const st=document.createElement('style');st.textContent='.zm-badge{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 2px;border:1px solid #e7e5e4;border-radius:999px;background:#fff;color:#57534e;font-size:12px;font-weight:700;white-space:nowrap;line-height:1}.zm-badge img{width:28px;height:28px;border-radius:50%;border:1px solid #d6d3d1;display:block}.zm-foot{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#78716c}.zm-foot img{width:22px;height:22px;border-radius:50%;border:1px solid #d6d3d1;display:block}.zm-badge,.zm-foot a{text-decoration:none!important;cursor:pointer}.zm-badge{color:#57534e!important}.zm-foot a{display:inline-flex;align-items:center;gap:6px;color:inherit!important;padding:6px 8px}.zm-badge:focus-visible,.zm-foot a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}@media print{.zm-badge,.zm-foot{display:none!important}}';document.head.appendChild(st);const h=document.querySelector('header.top');if(h){const b=document.createElement('a');b.className='zm-badge';b.href='https://www.instagram.com/zoemon123/';b.target='_blank';b.rel='noopener noreferrer';b.title='ぞえもんのInstagramをひらく';b.innerHTML='<img src="'+I+'" alt="ぞえもん">ぞえもん';h.appendChild(b)}const f=document.querySelector('footer');if(f){const d=document.createElement('div');d.className='zm-foot';d.innerHTML='<a href="https://www.instagram.com/zoemon123/" target="_blank" rel="noopener noreferrer" title="ぞえもんのInstagramをひらく"><img src="'+I+'" alt=""><span>ぞえもんの先生アプリ　© 2026 zoemon-lab</span></a>';f.appendChild(d)}})();/*/ZM*/</script>
+</body>
+</html>

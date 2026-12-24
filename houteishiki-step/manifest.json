@@ -1,0 +1,27 @@
+{
+  "name": "ホウテイシキステップ｜方程式の途中式チェック（アプリ帖版）",
+  "short_name": "ホウテイシキステップ・帖",
+  "description": "問題の式と、自分の途中式を1行ずつ入れると、どの行まで正しくて、どの行で解が変わったかを示します。「移項で符号を変え忘れ」「かっこの中の全部にかけていない」「分母をはらうとき かけ忘れ」「わる数が逆」「±の忘れ」などの原因も推測。一次方程式",
+  "id": "/note/houteishiki-step/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e5eaf5",
+  "theme_color": "#283d69",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
