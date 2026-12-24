@@ -1,0 +1,27 @@
+{
+  "name": "アテナ｜あて名印刷（封筒・はがき・ラベル）（アプリ帖版）",
+  "short_name": "アテナ・帖",
+  "description": "住所録を貼りつけると、長3・角2の封筒、はがき、市販のラベル用紙に、縦書き・横書きのあて名をまとめて印刷。「様・先生・御中・保護者様」は自動で、連名や差出人、郵便番号のわくの位置合わせもできます。だれに出したかの記録つき。住所はこの端末の中",
+  "id": "/note/atena/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#dbe7eb",
+  "theme_color": "#183c61",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

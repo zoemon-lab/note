@@ -1,0 +1,27 @@
+{
+  "name": "ニッチョク｜日直・当番の仕事チェック（アプリ帖版）",
+  "short_name": "ニッチョク・帖",
+  "description": "名簿と1日の人数（1〜2人）を入れると、土日・休みの日をとばして日直が自動で回ります。欠席の日は「交代」で次の人が入り、休んだ人は翌日に回ります（とばされない）。今日の画面：日直の名前を大きく、仕事（朝の会の司会・黒板・日誌・窓と電気…）を",
+  "id": "/note/nicchoku/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#20493c",
+  "theme_color": "#173f36",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

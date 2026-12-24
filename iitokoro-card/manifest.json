@@ -1,0 +1,27 @@
+{
+  "name": "イイトコロカード｜よいところを書き合うカード（アプリ帖版）",
+  "short_name": "イイトコロカード・帖",
+  "description": "名簿と「1人が何枚書くか」を決めると、書く相手を自動で割り当て（全員がもらう数も同じ、自分あて・前の回と同じ組み合わせ・先生が決めた「組ませない2人」はさけます）。カード（A4に8枚、「○○さんへ」「○○より」、書き出しのヒントつき）を印刷",
+  "id": "/note/iitokoro-card/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7e8df",
+  "theme_color": "#74344b",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "ハイフマエチェック｜配る前のプリントの点検（アプリ帖版）",
+  "short_name": "ハイフマエチェック・帖",
+  "description": "プリントや保護者あて文書の文章を貼るか、Wordファイルを入れるだけ。日付と曜日のずれ、ない日付、時刻の前後、「○○」の消し忘れ、問題番号のとび、よくある誤字、表記ゆれ、かっこの閉じ忘れ、名簿の名前の入りこみ、ページ番号がないことなどを見つ",
+  "id": "/note/haifu-mae-check/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3eee3",
+  "theme_color": "#732831",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

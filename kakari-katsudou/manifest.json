@@ -1,0 +1,27 @@
+{
+  "name": "カカリカツドウ｜係活動の計画とふりかえり（アプリ帖版）",
+  "short_name": "カカリカツドウ・帖",
+  "description": "係をつくる：係名・アイコン・メンバー（名簿から）・めあて・ふだんの仕事・やってみたいこと（企画）・発表の予定日。メンバー決め：希望（第1〜第3）を入れると、定員に合わせて自動でふり分け（第1希望がなるべく通るように、くじ引き順で）。係カード",
+  "id": "/note/kakari-katsudou/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#d2aa77",
+  "theme_color": "#63391e",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
