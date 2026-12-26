@@ -1,0 +1,27 @@
+{
+  "name": "バンショケイカク｜板書計画（アプリ帖版）",
+  "short_name": "バンショケイカク・帖",
+  "description": "黒板の形の画面に、チョークの色の文字・マグネットカード・囲み・線・矢印を置いて板書計画を作ります。めあて・問題・考え・まとめの区切りのひな形、縦書き、ずらして配置、元にもどす。授業後に黒板の写真を入れると、計画と並べて見くらべられます。画像",
+  "id": "/note/bansho-keikaku/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#153e36",
+  "theme_color": "#183e35",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

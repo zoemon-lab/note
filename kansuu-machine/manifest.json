@@ -1,0 +1,27 @@
+{
+  "name": "カンスウマシン｜関数のきまり見つけ（アプリ帖版）",
+  "short_name": "カンスウマシン・帖",
+  "description": "箱に x を入れると y が出てくる「関数マシン」。何回か入れて表とグラフにたまった結果から、かくれた式を当てます。まちがえると「x＝○ のとき、あなたの式だと○、マシンは○」と反例を表示。レベルは y＝x＋b から 比例・一次関数・反比例",
+  "id": "/note/kansuu-machine/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#d8dedd",
+  "theme_color": "#1e3541",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

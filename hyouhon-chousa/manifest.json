@@ -1,0 +1,27 @@
+{
+  "name": "ヒョウホンチョウサ｜標本調査（アプリ帖版）",
+  "short_name": "ヒョウホンチョウサ・帖",
+  "description": "1000〜2000個の玉（赤の割合は かくす／見せる を選べる）から無作為に標本をとり、標本の割合から全体を推定します。1回・10回・100回とくり返すと推定値のヒストグラムがたまり、標本が大きいほどばらつきが小さいことがわかります。かたよ",
+  "id": "/note/hyouhon-chousa/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#cce5dd",
+  "theme_color": "#0c5454",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

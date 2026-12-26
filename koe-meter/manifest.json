@@ -1,0 +1,27 @@
+{
+  "name": "コエメーター｜声の大きさメーター（アプリ帖版）",
+  "short_name": "コエメーター・帖",
+  "description": "教室の声の大きさをマイクで測り、活動ごとの目標ラインを大きく表示。声が大きいと起きてしまう「ねむる怪獣」、全員で挑戦する「しずかチャレンジ」、ビー玉がたまる「ごほうびのビン」、「声のものさし」、ロケットを飛ばす「大声チャレンジ」も。音は録音しません。",
+  "id": "/note/koe-meter/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101930",
+  "theme_color": "#161d3d",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

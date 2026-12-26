@@ -1,0 +1,27 @@
+{
+  "name": "カンジナリタチ｜漢字の成り立ちアニメ（アプリ帖版）",
+  "short_name": "カンジナリタチ・帖",
+  "description": "漢字の成り立ち（象形・指事・会意・形声）を、絵→むかしの字→今の字→書き順や部品の合体アニメーションで見せる。あてっこ・クイズつき",
+  "id": "/note/kanji-naritachi/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f1e9d7",
+  "theme_color": "#572d22",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

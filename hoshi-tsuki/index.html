@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+<title>ホシトツキ｜日時と場所を決めると、その時の星空・月・太陽の位置と月の形を再現。日周運動・年周運動・月の満ち欠けを動かして確かめる｜アプリ帖版</title>
+<meta name="description" content="日付・時刻・場所（東京・札幌・那覇など、緯度経度も入力可）を決めると、その時の星空を「方角を向いた空」か「全天」でえがきます。主な星座（オリオン・さそり・はくちょう・北斗七星・カシオペヤなど約25）と1等星の名前、夏・冬の大三角、春の大曲線、秋の四辺形。月と太陽の位置も計算し、月は満ち欠けした形（かがやく側は太陽の向き）で表示。時間を進めて日周運動（1時間に15°）、日付を進めて年周運動（1か月に30°）を確かめられます。月のページは地球・月・太陽の位置関係図と見え方、月齢カレンダー、月の出・南中・月の入りの目安。月と星の見え方のクイズつき。">
+<meta name="theme-color" content="#0e1e44">
+<meta property="og:title" content="ホシトツキ｜日時と場所を決めると、その時の星空・月・太陽の位置と月の形を再現。日周運動・年周運動・月の満ち欠けを動かして確かめる">
+<meta property="og:type" content="website">
+<meta property="og:description" content="日付・時刻・場所（東京・札幌・那覇など、緯度経度も入力可）を決めると、その時の星空を「方角を向いた空」か「全天」でえがきます。主な星座（オリオン・さそり・はくちょう・北斗七星・カシオペヤなど約25）と1等星の名前、夏・冬の大三角、春の大曲線、秋の四辺形。月と太陽の位置も計算し、月は満ち欠けした形（かがやく側は太陽の向き）で表示。時間を進めて日周運動（1時間に15°）、日付を進めて年周運動（1か月に30°）を確かめられます。月のページは地球・月・太陽の位置関係図と見え方、月齢カレンダー、月の出・南中・月の入りの目安。月と星の見え方のクイズつき。">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ホシトツキ">
+<style id="pagecss">@page{size:A4 portrait;margin:10mm}</style>
+<style>
+:root{--a:#1e3a8a}
+:root{
+  --bg:#f4f6f8; --card:#fff; --text:#1f2a30; --muted:#67757d; --line:#e0e6ea; --line2:#bccad2;
+  --a3:color-mix(in srgb,var(--a) 13%,#fff); --a2:color-mix(in srgb,var(--a) 78%,#000);
+  --r:#e0453a; --b:#2f6fd6; --o:#f08a24; --g:#22a06b;
+  --shadow:0 6px 24px rgba(20,40,60,.08); --rad:18px;
+  --font:ui-rounded,"Hiragino Maru Gothic ProN","Hiragino Sans","Zen Maru Gothic","Yu Gothic UI","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1417;--card:#181f23;--text:#e5ecef;--muted:#98a6ad;--line:#2a3439;--line2:#45535a;
+    --a3:color-mix(in srgb,var(--a) 22%,#181f23);--a2:color-mix(in srgb,var(--a) 60%,#fff);--shadow:0 6px 24px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hide{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:10px 14px calc(60px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;cursor:pointer}
+.logo .ic{width:40px;height:40px;border-radius:12px;background:var(--a);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;flex:none;font-family:"Hiragino Sans",sans-serif}
+.logo small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav.tabs{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;padding-bottom:2px}
+nav.tabs button{flex:none;padding:9px 15px;border-radius:999px;font-weight:800;background:var(--card);border:2px solid var(--line);color:var(--muted)}
+nav.tabs button.on{background:var(--a);border-color:var(--a);color:#fff}
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);padding:16px 18px;margin:0 0 14px;border:1px solid var(--line)}
+.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.card h2 .sub{font-size:12.5px;color:var(--muted);font-weight:700}
+.card h2 .r{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.card h3{font-size:15px;margin:14px 0 6px}
+.muted{color:var(--muted)}.small{font-size:13px}.b{font-weight:800}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lbl{font-weight:800;font-size:13.5px;margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:999px;font-weight:800;background:var(--a3);color:var(--a2);white-space:nowrap;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.main{background:var(--a);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--a) 30%,transparent)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--text)}
+.btn.sm{padding:6px 12px;font-size:13.5px}
+.btn.warn{background:var(--r);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:800;border:2px solid var(--line);white-space:nowrap}
+.chip.on{background:var(--a);border-color:var(--a);color:#fff}
+.chip.sm{padding:3px 9px;font-size:12.5px}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap;border:1px solid var(--line)}
+.seg button{padding:6px 11px;border-radius:9px;font-weight:800;font-size:13.5px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--a2);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.inp{border:2px solid var(--line);border-radius:11px;padding:7px 10px;background:var(--card);min-width:0}
+.inp:focus{outline:none;border-color:var(--a)}
+.w100{width:100%}.w4{width:4.5em}.w6{width:6.5em}.w9{width:9.5em}.w12{width:13em}.w16{width:17em}
+input[type=date].inp{width:10.2em;padding:6px 6px}
+input[type=time].inp{width:7em;padding:6px 6px}
+textarea.inp{width:100%;min-height:110px;resize:vertical;line-height:1.6}
+.fld{display:block;margin:0 0 10px}
+.fld>span{display:block;font-weight:800;font-size:13px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.ck{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.ck input{width:18px;height:18px;accent-color:var(--a)}
+.xbtn{width:30px;height:30px;border-radius:50%;color:var(--muted);font-weight:900;flex:none}
+.xbtn:hover{background:#ffe3e7;color:var(--r)}
+.note{background:var(--a3);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+.warnbox{background:#fff3e0;color:#8a4b00;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+@media (prefers-color-scheme:dark){.warnbox{background:#3a2a12;color:#ffcf8a}}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.badge.on{background:var(--a3);color:var(--a2);border-color:transparent}
+.tblw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table.t{border-collapse:collapse;width:100%;background:var(--card)}
+.t th,.t td{border:1px solid var(--line);padding:5px 8px;font-size:14px;vertical-align:middle}
+.t th{background:var(--bg);font-size:13px;text-align:left}
+.t td.n,.t th.n{text-align:center}
+.t input.inp{padding:4px 6px;border-radius:8px}
+.empty{padding:28px 10px;text-align:center;color:var(--muted);font-weight:700}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 14px}
+.stat>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:800}
+footer{margin-top:20px;text-align:center}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--card);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,30,.45)}
+.dlg-h{padding:14px 18px;font-weight:900;font-size:17px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.dlg-b{padding:14px 18px;max-height:70vh;overflow:auto}
+.dlg-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,120px);background:#1f2a30;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;transition:transform .25s;z-index:99;display:flex;gap:10px;align-items:center;max-width:92vw}
+#toast.on{transform:translate(-50%,0)}
+#toast button{color:#9ee7ff;font-weight:900}
+#print{display:none}
+@media print{
+  body{background:#fff}
+  .wrap,dialog,#toast{display:none!important}
+  #print{display:block;color:#000;font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif}
+}
+@media (max-width:560px){.card{padding:14px 12px}.logo{font-size:19px}}
+
+/* ===== このアプリ ===== */
+.sky{border-radius:14px;overflow:hidden;background:#020617;touch-action:none}
+.sky svg{display:block;width:100%;height:auto}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl input[type=range]{width:240px}
+.dirs button{min-width:46px}
+.moonrow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.moonrow div{text-align:center;font-size:11px;border-radius:8px;padding:3px;background:#f8fafc}
+.moonrow div.today{outline:2px solid var(--a)}
+.qbig{font-size:22px;font-weight:900;margin:8px 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}.opts button{font-size:17px;padding:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.two>*{min-width:0}@media(max-width:900px){.two{grid-template-columns:1fr}}
+</style>
+<style id="lesson-theme" media="screen">
+/* 星座の観測窓 */
+:root{--a:#345289;--paper:#081630;--ink:#0e1e44;--gold:#f4d17a;--rad:10px;--shadow:none;--line:#cad4d6;--muted:#455664;--text:#202c34;--bg:#f1f4f5;--card:#fff;--line2:#95a4aa;--a2:color-mix(in srgb,var(--a) 82%,black);--a3:color-mix(in srgb,var(--a) 12%,white)}
+html,body{min-height:100vh;background-color:var(--paper);background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDYiIGhlaWdodD0iMTQ2IiB2aWV3Qm94PSIwIDAgMjQ2IDE0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmMmUiIGNvbG9yPSIjZmZmZmZmMmUiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik01IDQ1bDc4LTI0IDIxIDY2IDg1IDM2IDM5LTcwIiBzdHJva2UtZGFzaGFycmF5PSIyIDYiLz48cGF0aCBkPSJNNzggMjFoMTBtLTUtNXYxME05OCA4N2gxMm0tNi02djEyTTE4MyAxMjNoMTJtLTYtNnYxMk0yMjMgNTNoMTBtLTUtNXYxMCIvPjxjaXJjbGUgY3g9IjE3IiBjeT0iMTE4IiByPSIxIi8+PGNpcmNsZSBjeD0iMTM5IiBjeT0iMTUiIHI9IjEiLz48L3N2Zz4=")}
+header.top{position:relative;background:var(--ink);box-shadow:0 0 0 14px var(--ink);margin-bottom:0;isolation:isolate}
+header.top::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDQ4IDQ4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGQxN2EiIGNvbG9yPSIjZjRkMTdhIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjYgNEEyMCAyMCAwIDEgMCA0NCAzMVExNiAzNSAyNiA0ek0zNyA2djEzbS02LTZoMTJNMTEgOHY1TTkgMTBoNCIvPjwvc3ZnPg==") 57% 55%/58px 58px no-repeat;opacity:.19;z-index:-1;pointer-events:none}
+header.top .logo{color:#fff;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+header.top .logo small{color:#f4d17a;font-family:var(--font)}
+header.top .logo .ic{background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDQ4IDQ4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGQxN2EiIGNvbG9yPSIjZjRkMTdhIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjYgNEEyMCAyMCAwIDEgMCA0NCAzMVExNiAzNSAyNiA0ek0zNyA2djEzbS02LTZoMTJNMTEgOHY1TTkgMTBoNCIvPjwvc3ZnPg==") center/38px 38px no-repeat;color:transparent;font-size:0}
+.top .hdr-r .btn,.top .hdr-r .chip,.top .hdr-r button:not(.zm-badge){background:#fff;color:var(--ink);box-shadow:none}
+.top .hdr-r .btn.main{background:var(--gold);color:var(--ink)}
+.top .hdr-r .muted,.top .hdr-r>span:not(.badge){color:white}
+nav.tabs{position:relative;box-shadow:0 2px var(--gold);background:var(--ink)}
+nav.tabs button{border-radius:10px 10px 0 0;border-color:transparent;background:transparent;color:white}
+nav.tabs button.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.card h2,.lbl{font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+.card h2{color:var(--ink)}
+.card .inp,.card .btn,.card .chip,.card .seg,.card .seg button{border-radius:10px}
+.card .btn.main{box-shadow:none}
+footer.small{background:var(--card);outline:5px solid var(--card);border-radius:3px}
+:focus-visible{outline:3px solid #cf5214;outline-offset:2px}
+@media(min-width:780px){header.top::before{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDYiIGhlaWdodD0iMTQ2IiB2aWV3Qm94PSIwIDAgMjQ2IDE0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjRkMTdhIiBjb2xvcj0iI2Y0ZDE3YSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTUgNDVsNzgtMjQgMjEgNjYgODUgMzYgMzktNzAiIHN0cm9rZS1kYXNoYXJyYXk9IjIgNiIvPjxwYXRoIGQ9Ik03OCAyMWgxMG0tNS01djEwTTk4IDg3aDEybS02LTZ2MTJNMTgzIDEyM2gxMm0tNi02djEyTTIyMyA1M2gxMG0tNS01djEwIi8+PGNpcmNsZSBjeD0iMTciIGN5PSIxMTgiIHI9IjEiLz48Y2lyY2xlIGN4PSIxMzkiIGN5PSIxNSIgcj0iMSIvPjwvc3ZnPg==");background-position:center center;background-size:auto;background-repeat:repeat;mask-image:linear-gradient(90deg,transparent 26%,black 45%,black 60%,transparent 76%)}}
+#main .card{background:#152a4d;color:#f0f6ff;--card:#182f55;--text:#edf6ff;--muted:#b6cde8;--line:#455f84;--bg:#1d375e;--a2:#d6f2ff;--a3:#294674}.sky{outline:1px solid #89b2e1}.card .seg button.on{color:#1e2c4b;background:#ffda80}.moonrow{color:#ffe3a3}
+#main .card h2{color:#fff}#main .card .btn.main,#main .card .chip.on{background:#38588d;color:white}#main .card .inp{color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" id="logo"><div class="ic">星</div><div>ホシトツキ<small>星空と月のシミュレーター</small></div></div>
+    <div class="hdr-r" id="hdrR"></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="main"></main>
+  <footer class="small muted">データはこの端末（ブラウザ）の中だけに保存され、どこにも送信されません。ときどき「バックアップ」から書き出しを。</footer>
+</div>
+<div id="print"></div>
+<dialog id="dlg"></dialog>
+<div id="toast"><span id="toastMsg"></span><button id="toastBtn" class="hide"></button></div>
+<script>
+'use strict';
+/* ===== 共通の道具（_app-shell/base.js から入れたもの） ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const sum=a=>a.reduce((x,y)=>x+(+y||0),0);
+const pad2=n=>String(n).padStart(2,'0');
+const WD='日月火水木金土';
+const ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const jpD=s=>{if(!s)return '';const d=parseD(s);return `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`};
+let toastT;
+function toast(msg,btn,fn){const t=$('#toast');$('#toastMsg').textContent=msg;const b=$('#toastBtn');
+  if(btn){b.textContent=btn;b.classList.remove('hide');b.onclick=()=>{t.classList.remove('on');fn&&fn()}}else b.classList.add('hide');
+  t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),btn?6000:2200)}
+function download(name,text,type='application/json'){const blob=text instanceof Blob?text:new Blob([text],{type:type+';charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function csvCell(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function downloadCSV(name,rows){download(name,'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv')}
+function pickFile(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept||'';
+  i.onchange=()=>{const f=i.files[0];if(!f)return res(null);const r=new FileReader();r.onload=()=>res({name:f.name,text:r.result});r.readAsText(f)};i.click()})}
+/* ダイアログ：html を出して、ボタンの data-v を返す */
+function dialogOpen(title,body,buttons=[['閉じる','ghost','close']],onOpen){
+  return new Promise(res=>{const d=$('#dlg');
+    d.innerHTML=`<div class="dlg-h">${title}</div><div class="dlg-b">${body}</div><div class="dlg-f">${buttons.map(([t,c,v])=>`<button class="btn ${c}" data-v="${v}">${t}</button>`).join('')}</div>`;
+    d.onclick=e=>{const b=e.target.closest('[data-v]');if(b&&b.parentElement.classList.contains('dlg-f')){const bi=[...b.parentElement.children].indexOf(b);const v=buttons[bi]&&buttons[bi][2]!==undefined?buttons[bi][2]:b.dataset.v;const data={};$$('[name]',d).forEach(el=>data[el.name]=el.type==='checkbox'?el.checked:el.value);d.close();res({v,data})}};
+    d.oncancel=()=>res({v:'close',data:{}});
+    d.showModal();onOpen&&onOpen(d)})}
+async function confirmBox(msg,ok='OK',cls='main'){const r=await dialogOpen('確認',`<div style="white-space:pre-wrap;font-weight:700">${esc(msg)}</div>`,[['やめる','ghost','no'],[ok,cls,'yes']]);return r.v==='yes'}
+/* 印刷：#print に html を入れて印刷 */
+function printHTML(html,page='A4 portrait',margin='10mm'){
+  $('#print').innerHTML=html;let st=$('#pagecss');if(!st){st=document.createElement('style');st.id='pagecss';document.head.appendChild(st)}
+  st.textContent=`@page{size:${page};margin:${margin}}`;setTimeout(()=>window.print(),80)}
+/* 名簿の貼り付けを1行1人に（番号・タブ・カンマ区切りでもOK） */
+function parseRoster(text){return String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map((l,i)=>{
+  const cells=l.split(/\t|,|，/).map(s=>s.trim()).filter(Boolean);let no='',name=cells[0]||'';
+  if(cells.length>=2&&/^\d+$/.test(cells[0])){no=cells[0];name=cells[1]}else{const m=l.match(/^(\d+)[\s.．、:：]+(.+)$/);if(m){no=m[1];name=m[2].trim()}}
+  return {no:no||String(i+1),name}}).filter(r=>r.name)}
+function registerSW(){if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+/* ===== このアプリ ===== */
+const KEY='note-hoshi-tsuki.v1';
+const D2R=Math.PI/180,R2D=180/Math.PI;
+const PLACES=[['東京',35.68,139.69,9],['札幌',43.06,141.35,9],['大阪',34.69,135.50,9],['福岡',33.59,130.40,9],['那覇',26.21,127.68,9],['上海',31.23,121.47,8],['シンガポール',1.35,103.82,8],['シドニー',-33.87,151.21,10],['ロンドン',51.51,-0.13,0],['ニューヨーク',40.71,-74.01,-5]];
+const TZ=()=>S.place>=0?PLACES[S.place][3]:Math.round(S.lon/15);
+// 星：キー,名前,赤経(h),赤緯(°),等級
+const STARS=`ori_a,ベテルギウス,5.92,7.41,0.5|ori_b,リゲル,5.24,-8.20,0.1|ori_g,ベラトリックス,5.42,6.35,1.6|ori_k,サイフ,5.80,-9.67,2.1|ori_z,,5.68,-1.94,1.8|ori_e,,5.60,-1.20,1.7|ori_d,,5.53,-0.30,2.2|ori_l,,5.59,9.93,3.4
+cma_a,シリウス,6.75,-16.72,-1.5|cma_b,,6.38,-17.96,2.0|cma_e,,6.98,-28.97,1.5|cma_d,,7.14,-26.39,1.8|cma_h,,7.40,-29.30,2.4
+cmi_a,プロキオン,7.66,5.22,0.4|cmi_b,,7.45,8.29,2.9
+gem_a,カストル,7.58,31.89,1.6|gem_b,ポルックス,7.76,28.03,1.1|gem_g,,6.63,16.40,1.9|gem_e,,6.73,25.13,3.0|gem_m,,6.38,22.51,2.9|gem_d,,7.34,21.98,3.5
+tau_a,アルデバラン,4.60,16.51,0.9|tau_b,,5.44,28.61,1.7|tau_z,,5.63,21.14,3.0|tau_g,,4.33,15.63,3.6|tau_e,,4.48,19.18,3.5|tau_p,すばる,3.79,24.11,2.9
+aur_a,カペラ,5.28,46.00,0.1|aur_b,,6.00,44.95,1.9|aur_t,,6.00,37.21,2.6|aur_i,,4.95,33.17,2.7
+leo_a,レグルス,10.14,11.97,1.4|leo_b,デネボラ,11.82,14.57,2.1|leo_g,,10.33,19.84,2.0|leo_d,,11.24,20.52,2.6|leo_t,,11.24,15.43,3.3|leo_h,,10.12,16.76,3.5|leo_m,,9.88,26.00,3.9|leo_e,,9.76,23.77,3.0|leo_z,,10.28,23.42,3.4
+vir_a,スピカ,13.42,-11.16,1.0|vir_g,,12.69,-1.45,2.7|vir_e,,13.04,10.96,2.8|vir_d,,12.93,3.40,3.4|vir_b,,11.84,1.76,3.6
+boo_a,アークトゥルス,14.26,19.18,-0.1|boo_e,,14.75,27.07,2.4|boo_h,,13.91,18.40,2.7|boo_g,,14.53,38.31,3.0|boo_b,,15.03,40.39,3.5|boo_d,,15.26,33.31,3.5
+sco_a,アンタレス,16.49,-26.43,1.0|sco_b,,16.09,-19.81,2.6|sco_d,,16.01,-22.62,2.3|sco_p,,15.98,-26.11,2.9|sco_s,,16.35,-25.59,2.9|sco_t,,16.60,-28.22,2.8|sco_e,,16.84,-34.29,2.3|sco_m,,16.86,-38.05,3.0|sco_z,,16.91,-42.36,3.6|sco_h,,17.20,-43.24,3.3|sco_th,,17.62,-43.00,1.9|sco_i,,17.79,-40.13,3.0|sco_k,,17.71,-39.03,2.4|sco_l,,17.56,-37.10,1.6
+sgr_e,,18.40,-34.38,1.8|sgr_d,,18.35,-29.83,2.7|sgr_l,,18.47,-25.42,2.8|sgr_s,,18.92,-26.30,2.0|sgr_z,,19.04,-29.88,2.6|sgr_f,,18.76,-26.99,3.2|sgr_t,,19.12,-27.67,3.3|sgr_g,,18.10,-30.42,3.0
+lyr_a,ベガ（おりひめ）,18.62,38.78,0.0|lyr_b,,18.83,33.36,3.5|lyr_g,,18.98,32.69,3.2|lyr_z,,18.75,37.61,4.3|lyr_d,,18.91,36.90,4.3
+cyg_a,デネブ,20.69,45.28,1.3|cyg_g,,20.37,40.26,2.2|cyg_e,,20.77,33.97,2.5|cyg_d,,19.75,45.13,2.9|cyg_b,アルビレオ,19.51,27.96,3.1|cyg_h,,19.94,35.08,3.9|cyg_z,,21.22,30.23,3.2
+aql_a,アルタイル（ひこぼし）,19.85,8.87,0.8|aql_g,,19.77,10.61,2.7|aql_b,,19.92,6.41,3.7|aql_z,,19.09,13.86,3.0|aql_d,,19.42,3.11,3.4|aql_l,,19.10,-4.88,3.4|aql_t,,20.19,-0.82,3.2
+cas_a,,0.68,56.54,2.2|cas_b,,0.15,59.15,2.3|cas_g,,0.95,60.72,2.5|cas_d,,1.43,60.24,2.7|cas_e,,1.91,63.67,3.4
+uma_a,,11.06,61.75,1.8|uma_b,,11.03,56.38,2.4|uma_g,,11.90,53.69,2.4|uma_d,,12.26,57.03,3.3|uma_e,,12.90,55.96,1.8|uma_z,,13.40,54.93,2.2|uma_h,,13.79,49.31,1.9
+umi_a,北極星（ポラリス）,2.53,89.26,2.0|umi_b,,14.85,74.16,2.1|umi_g,,15.35,71.83,3.0|umi_d,,17.54,86.59,4.4|umi_e,,16.77,82.04,4.2|umi_z,,15.73,77.79,4.3|umi_h,,16.29,75.76,5.0
+peg_a,,23.08,15.21,2.5|peg_b,,23.06,28.08,2.4|peg_g,,0.22,15.18,2.8|peg_e,,21.74,9.88,2.4|peg_z,,22.69,10.83,3.4
+and_a,,0.14,29.09,2.1|and_b,,1.16,35.62,2.1|and_g,,2.07,42.33,2.1|and_d,,0.66,30.86,3.3
+per_a,,3.41,49.86,1.8|per_b,アルゴル,3.14,40.96,2.1|per_g,,3.08,53.51,2.9|per_d,,3.72,47.79,3.0|per_e,,3.96,40.01,2.9
+crb_a,,15.58,26.71,2.2|crb_b,,15.46,29.11,3.7|crb_g,,15.71,26.30,3.8|crb_t,,15.55,31.36,4.1|crb_d,,15.83,26.07,4.6
+psa_a,フォーマルハウト,22.96,-29.62,1.2
+cru_a,,12.44,-63.10,0.8|cru_b,,12.80,-59.69,1.3|cru_g,,12.52,-57.11,1.6|cru_d,,12.25,-58.75,2.8
+car_a,カノープス,6.40,-52.70,-0.7|cen_a,,14.66,-60.83,-0.1|cen_b,,14.06,-60.37,0.6`.replace(/\n/g,'|').split('|').map(s=>{const a=s.split(',');return {k:a[0],n:a[1],ra:+a[2]*15,dec:+a[3],m:+a[4]}});
+const SK={};STARS.forEach(s=>SK[s.k]=s);
+// 星座：名前,線（キー-キー をスペースで）, 季節
+const CONS=`オリオン座|ori_a-ori_g ori_a-ori_z ori_g-ori_d ori_d-ori_e ori_e-ori_z ori_z-ori_k ori_d-ori_b ori_b-ori_k ori_a-ori_l ori_g-ori_l|冬
+おおいぬ座|cma_b-cma_a cma_a-cma_d cma_d-cma_e cma_d-cma_h|冬
+こいぬ座|cmi_a-cmi_b|冬
+ふたご座|gem_a-gem_e gem_e-gem_m gem_b-gem_d gem_d-gem_g gem_a-gem_b|冬
+おうし座|tau_a-tau_g tau_g-tau_e tau_e-tau_b tau_a-tau_z|冬
+ぎょしゃ座|aur_a-aur_b aur_b-aur_t aur_t-tau_b tau_b-aur_i aur_i-aur_a|冬
+しし座|leo_a-leo_h leo_h-leo_g leo_g-leo_z leo_z-leo_e leo_e-leo_m leo_a-leo_t leo_t-leo_b leo_b-leo_d leo_d-leo_g leo_d-leo_t|春
+おとめ座|vir_a-vir_g vir_g-vir_d vir_d-vir_e vir_g-vir_b|春
+うしかい座|boo_a-boo_h boo_a-boo_e boo_e-boo_d boo_d-boo_b boo_b-boo_g boo_g-boo_a|春
+おおぐま座（北斗七星）|uma_a-uma_b uma_b-uma_g uma_g-uma_d uma_d-uma_a uma_d-uma_e uma_e-uma_z uma_z-uma_h|春
+こぐま座|umi_a-umi_d umi_d-umi_e umi_e-umi_z umi_z-umi_b umi_b-umi_g umi_g-umi_h umi_h-umi_z|春
+かんむり座|crb_t-crb_b crb_b-crb_a crb_a-crb_g crb_g-crb_d|春
+さそり座|sco_b-sco_d sco_d-sco_p sco_d-sco_s sco_s-sco_a sco_a-sco_t sco_t-sco_e sco_e-sco_m sco_m-sco_z sco_z-sco_h sco_h-sco_th sco_th-sco_i sco_i-sco_k sco_k-sco_l|夏
+いて座|sgr_e-sgr_d sgr_d-sgr_l sgr_d-sgr_f sgr_l-sgr_f sgr_f-sgr_s sgr_s-sgr_t sgr_t-sgr_z sgr_z-sgr_f sgr_z-sgr_e sgr_e-sgr_g sgr_g-sgr_d|夏
+こと座|lyr_a-lyr_z lyr_z-lyr_d lyr_d-lyr_g lyr_g-lyr_b lyr_b-lyr_z|夏
+はくちょう座|cyg_a-cyg_g cyg_g-cyg_h cyg_h-cyg_b cyg_d-cyg_g cyg_g-cyg_e cyg_e-cyg_z|夏
+わし座|aql_g-aql_a aql_a-aql_b aql_a-aql_d aql_z-aql_d aql_d-aql_l aql_a-aql_t|夏
+カシオペヤ座|cas_b-cas_a cas_a-cas_g cas_g-cas_d cas_d-cas_e|秋
+ペガスス座|peg_a-peg_b peg_b-and_a and_a-peg_g peg_g-peg_a peg_a-peg_z peg_z-peg_e|秋
+アンドロメダ座|and_a-and_d and_d-and_b and_b-and_g|秋
+ペルセウス座|per_g-per_a per_a-per_d per_d-per_e per_a-per_b|秋
+みなみじゅうじ座|cru_a-cru_g cru_b-cru_d|南`.split('\n').map(l=>{const a=l.split('|');return {n:a[0],l:a[1].split(' ').map(p=>p.split('-')),s:a[2]}});
+const ASTER=[['冬の大三角',['ori_a','cma_a','cmi_a'],'#f472b6'],['夏の大三角',['lyr_a','cyg_a','aql_a'],'#38bdf8'],['春の大曲線',['uma_e','uma_z','uma_h','boo_a','vir_a'],'#fbbf24',1],['秋の四辺形',['peg_a','peg_b','and_a','peg_g'],'#a3e635']];
+// ===== 天文計算 =====
+const jd=d=>d.getTime()/86400000+2440587.5;
+const norm=a=>((a%360)+360)%360;
+function sunPos(d){const n=jd(d)-2451545;const L=norm(280.46+.9856474*n),g=norm(357.528+.9856003*n)*D2R;const lam=L+1.915*Math.sin(g)+.02*Math.sin(2*g);return ecl2eq(lam,0,n)}
+function moonPos(d){const n=jd(d)-2451545;const L=norm(218.316+13.176396*n),M=norm(134.963+13.064993*n)*D2R,F=norm(93.272+13.229350*n)*D2R;const Ms=norm(357.528+.9856003*n)*D2R,Dm=norm(297.85+12.190749*n)*D2R;
+ const lam=L+6.289*Math.sin(M)+1.274*Math.sin(2*Dm-M)+.658*Math.sin(2*Dm)+.214*Math.sin(2*M)-.186*Math.sin(Ms);const bet=5.128*Math.sin(F);const r=ecl2eq(lam,bet,n);r.lam=lam;return r}
+function ecl2eq(lam,bet,n){const e=(23.439-.0000004*n)*D2R;const l=lam*D2R,b=bet*D2R;const ra=Math.atan2(Math.sin(l)*Math.cos(e)-Math.tan(b)*Math.sin(e),Math.cos(l));const dec=Math.asin(Math.sin(b)*Math.cos(e)+Math.cos(b)*Math.sin(e)*Math.sin(l));return {ra:norm(ra*R2D),dec:dec*R2D,lam:norm(lam)}}
+function lst(d,lon){const n=jd(d)-2451545;return norm(280.46061837+360.98564736629*n+lon)}
+function altaz(ra,dec,L,lat){const H=(L-ra)*D2R,dd=dec*D2R,p=lat*D2R;const alt=Math.asin(Math.sin(dd)*Math.sin(p)+Math.cos(dd)*Math.cos(p)*Math.cos(H));const az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(p)-Math.tan(dd)*Math.cos(p))*R2D+180;return {alt:alt*R2D,az:norm(az)}}
+const SYN=29.530588853;
+function moonAge(d){const sun=sunPos(d),moon=moonPos(d);const el=norm(moon.lam-sun.lam);return {age:el/360*SYN,el}}
+function phaseName(el){const p=[[0,'新月'],[45,'三日月'],[90,'上弦の月'],[135,'十日夜の月'],[180,'満月'],[225,'十八夜の月'],[270,'下弦の月'],[315,'二十六夜の月']];let best=p[0];p.forEach(x=>{if(Math.min(Math.abs(el-x[0]),360-Math.abs(el-x[0]))<Math.min(Math.abs(el-best[0]),360-Math.abs(el-best[0])))best=x});return best[1]}
+// 月の形（elは太陽からの離角、北半球で見た形。rotは明るい側の向き（度、0＝右））
+function moonShape(cx,cy,r,el,rot=0,dark='#1e293b',lit='#fde68a'){const k=Math.cos(el*D2R);// k=1新月 -1満月
+ const waxing=el<180;const rx=Math.abs(k)*r;const sweepOuter=waxing?1:0;
+ // 明るい部分：外側の半円（右＝満ちていく）＋ 内側のだ円
+ const top=`${cx} ${cy-r}`,bot=`${cx} ${cy+r}`;const outer=`A ${r} ${r} 0 0 ${waxing?1:0} ${bot}`;const inner=`A ${rx} ${r} 0 0 ${(k>0)===waxing?0:1} ${top}`;
+ return `<g transform="rotate(${-rot} ${cx} ${cy})"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${dark}"/><path d="M ${top} ${outer} ${inner} Z" fill="${lit}"/></g>`}
+// ===== 状態 =====
+function defaults(){const n=new Date();return {v:1,pv:1,tab:'sky',place:0,lat:35.68,lon:139.69,date:ymd(n),min:n.getHours()*60+n.getMinutes(),view:'dir',dir:180,lines:true,names:true,aster:true,dayStars:false,cnames:true}}
+let S=defaults();try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1){S={...defaults(),...j};/* 前の版の場所の番号を、今の一覧に合わせる */if(!j.pv&&S.place>4)S.place=S.place===5?-1:S.place-1}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function curDate(){const [y,m,d]=S.date.split('-').map(Number);return atLocal(y,m,d,S.min)}
+function atLocal(y,m,d,min){return new Date(Date.UTC(y,m-1,d,0,min)-TZ()*3600000)}
+// ===== 描く =====
+function skyColor(sunAlt){if(sunAlt>0)return ['#7dd3fc','#bae6fd'];if(sunAlt>-6)return ['#1e3a8a','#f59e0b'];if(sunAlt>-12)return ['#0f172a','#1e3a8a'];return ['#020617','#0b1430']}
+function skySVG(d,opt={}){const W=1000,H=opt.view==='all'?1000:560;const L=lst(d,S.lon);const sun=sunPos(d),moon=moonPos(d);const sa=altaz(sun.ra,sun.dec,L,S.lat),ma=altaz(moon.ra,moon.dec,L,S.lat);const [c1,c2]=skyColor(sa.alt);const showStars=sa.alt<-6||S.dayStars;const starOp=sa.alt<-12?1:sa.alt<-6?.6:S.dayStars?.8:0;
+ let proj;if(opt.view==='all'){const R=480;proj=(alt,az)=>{if(alt<-1)return null;const r=R*Math.tan((90-alt)/2*D2R);return [500-r*Math.sin(az*D2R),500-r*Math.cos(az*D2R)]}}
+ else{const c=S.dir,a0=30*D2R,sc=400,cy0=300;proj=(alt,az)=>{const A=alt*D2R,Z=(az-c)*D2R;const x=Math.cos(A)*Math.sin(Z),y=Math.sin(A),z=Math.cos(A)*Math.cos(Z);const y2=y*Math.cos(a0)-z*Math.sin(a0),z2=y*Math.sin(a0)+z*Math.cos(a0);if(z2<-.25)return null;const px=500+sc*2*x/(1+z2)/1,py=cy0-sc*2*y2/(1+z2)/1;if(px<-200||px>W+200||py<-200||py>H+200)return null;return [px,py]}}
+ let g=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><radialGradient id="bgr"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>`;
+ if(opt.view==='all')g+=`<rect width="${W}" height="${H}" fill="#0b1020"/><circle cx="500" cy="500" r="480" fill="url(#bgr)" stroke="#475569"/>`;else g+=`<rect width="${W}" height="${H}" fill="url(#bg)"/>`;
+ // 高度・方位の目もり
+ if(opt.view==='all'){[30,60].forEach(a=>{const r=480*Math.tan((90-a)/2*D2R);g+=`<circle cx="500" cy="500" r="${r}" fill="none" stroke="#ffffff22"/>`});[['北',0],['東',90],['南',180],['西',270]].forEach(([n,a])=>{const p=proj(0,a);const dx=p[0]-500,dy=p[1]-500;g+=`<text x="${500+dx*1.0+(a===90?-0:0)}" y="${500+dy*1.0+6}" font-size="26" font-weight="bold" fill="#fbbf24" text-anchor="middle" stroke="#0b1020" stroke-width="4" paint-order="stroke">${n}</text>`})}
+ else{[30,60].forEach(a=>{const pts=[];for(let z=-120;z<=120;z+=4){const p=proj(a,S.dir+z);if(p)pts.push(p.map(v=>v.toFixed(1)).join(','))}if(pts.length>1){g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#ffffff1a" stroke-dasharray="4 6"/>`;const q=proj(a,S.dir-40);if(q)g+=`<text x="${q[0]}" y="${q[1]-4}" font-size="13" fill="#ffffff88">高度${a}°</text>`}})}
+ // 星座線
+ const P={};STARS.forEach(s=>{const a=altaz(s.ra,s.dec,L,S.lat);P[s.k]={a,p:proj(a.alt,a.az)}});
+ if(showStars){if(S.lines)CONS.forEach(c=>c.l.forEach(([a,b])=>{const A=P[a]?.p,B=P[b]?.p;if(A&&B&&Math.hypot(A[0]-B[0],A[1]-B[1])<400)g+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#93c5fd" stroke-opacity="${.55*starOp}" stroke-width="1.6"/>`}));
+  if(S.aster)ASTER.forEach(([n,ks,col,open])=>{const pts=ks.map(k=>P[k].p);if(pts.some(p=>!p))return;if(pts.some((p,i)=>i&&Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1])>500))return;g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}${open?'':' '+pts[0].join(',')}" fill="none" stroke="${col}" stroke-width="2.5" stroke-dasharray="${open?'2 6':'8 5'}" opacity="${.85*starOp}"/>`;const cx=pts.reduce((s,p)=>s+p[0],0)/pts.length,cy=pts.reduce((s,p)=>s+p[1],0)/pts.length;g+=`<text x="${cx}" y="${cy}" font-size="15" fill="${col}" text-anchor="middle" opacity="${starOp}">${n}</text>`});
+  STARS.forEach(s=>{const p=P[s.k].p;if(!p||P[s.k].a.alt<0)return;const r=Math.max(1.2,4.6-s.m*1.05);g+=`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="#fff" opacity="${starOp}"/>`;if(S.names&&s.n&&s.m<2.2||S.names&&s.n&&s.k==='umi_a')g+=`<text x="${p[0]+r+3}" y="${p[1]+4}" font-size="14" fill="#e2e8f0" opacity="${starOp}">${s.n}</text>`});
+  if(S.cnames)CONS.forEach(c=>{const ks=[...new Set(c.l.flat())];const ps=ks.map(k=>P[k]).filter(x=>x.p&&x.a.alt>0);if(ps.length<ks.length*.6)return;const x=ps.reduce((s,q)=>s+q.p[0],0)/ps.length,y=ps.reduce((s,q)=>s+q.p[1],0)/ps.length;g+=`<text x="${x}" y="${y+22}" font-size="13" fill="#a5b4fc" text-anchor="middle" opacity="${starOp*.9}">${c.n}</text>`})}
+ // 太陽・月
+ const sp=proj(sa.alt,sa.az),mp=proj(ma.alt,ma.az);
+ if(sp&&sa.alt>-1)g+=`<circle cx="${sp[0]}" cy="${sp[1]}" r="22" fill="#fde047" stroke="#f59e0b" stroke-width="3"/><text x="${sp[0]}" y="${sp[1]+44}" font-size="15" fill="#fff" text-anchor="middle" stroke="#0006" stroke-width="3" paint-order="stroke">太陽</text>`;
+ if(mp&&ma.alt>-1){const ag=moonAge(d);let rot=0;if(sp){rot=Math.atan2(-(sp[1]-mp[1]),sp[0]-mp[0])*R2D}else{// 太陽が画面外：方位差で向きを決める
+  const s2=proj(Math.max(sa.alt,-7.9),sa.az)||null;if(s2)rot=Math.atan2(-(s2[1]-mp[1]),s2[0]-mp[0])*R2D;else{const da=((sa.az-ma.az+540)%360)-180;rot=(opt.view==='all'?(da>0?180:0):(da>0?0:180))+(sa.alt-ma.alt)*.5}}
+  g+=moonShape(mp[0],mp[1],18,ag.el,rot,'#334155','#fef3c7')+`<text x="${mp[0]}" y="${mp[1]+40}" font-size="15" fill="#fff" text-anchor="middle" stroke="#0006" stroke-width="3" paint-order="stroke">月（月齢${ag.age.toFixed(1)}）</text>`}
+ if(opt.view!=='all'){const pts=[];for(let z=-130;z<=130;z+=3){const p=proj(0,S.dir+z);if(p)pts.push(p)}if(pts.length>1){g+=`<polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')} ${pts[pts.length-1][0].toFixed(1)},${H+10} ${pts[0][0].toFixed(1)},${H+10}" fill="#14532d"/>`}const names=['北','北東','東','南東','南','南西','西','北西'];for(let k=0;k<8;k++){const p=proj(0,k*45);if(!p||p[0]<0||p[0]>W)continue;g+=`<text x="${p[0]}" y="${Math.min(H-8,p[1]+28)}" font-size="${k%2?17:24}" font-weight="bold" fill="#fbbf24" text-anchor="middle">${names[k]}</text>`}}
+ return {svg:g+'</svg>',sa,ma}}
+// ===== 画面 =====
+let PLAY=null;
+function vSky(){const d=curDate();const {svg,sa,ma}=skySVG(d,{view:S.view});const ag=moonAge(d);const hh=pad2(Math.floor(S.min/60))+':'+pad2(S.min%60);
+ $('#main').innerHTML=`<div class="card"><div class="ctl"><select class="inp" id="place" style="width:auto">${PLACES.map((p,i)=>`<option value="${i}" ${S.place==i?'selected':''}>${p[0]}</option>`).join('')}<option value="-1" ${S.place==-1?'selected':''}>緯度・経度を入力</option></select>${S.place==-1?`<span class="small">緯度</span><input class="inp" id="lat" value="${S.lat}" style="width:70px"><span class="small">経度</span><input class="inp" id="lon" value="${S.lon}" style="width:80px">`:''}<input class="inp" type="date" id="date" value="${S.date}" style="width:auto"><button class="btn sm ghost" data-day="-30">−1か月</button><button class="btn sm ghost" data-day="-1">−1日</button><button class="btn sm ghost" data-day="1">＋1日</button><button class="btn sm ghost" data-day="30">＋1か月</button><button class="btn sm" data-act="now">いま</button></div>
+ <div class="ctl" style="margin-top:8px"><b style="font-size:22px;min-width:62px">${hh}</b><input type="range" id="min" min="0" max="1439" step="5" value="${S.min}"><button class="btn sm ghost" data-hr="-1">−1時間</button><button class="btn sm ghost" data-hr="1">＋1時間</button><button class="btn sm ${PLAY?'warn':'main'}" data-act="play">${PLAY?'■ とめる':'▶ 時間を進める'}</button><span class="sep"></span><div class="seg"><button class="${S.view==='dir'?'on':''}" data-view="dir">方角の空</button><button class="${S.view==='all'?'on':''}" data-view="all">全天</button></div></div>
+ ${S.view==='dir'?`<div class="ctl dirs" style="margin-top:8px"><span class="small">向き</span><div class="seg">${[['北',0],['東',90],['南',180],['西',270]].map(([n,a])=>`<button class="${S.dir===a?'on':''}" data-dir="${a}">${n}</button>`).join('')}</div><button class="btn sm ghost" data-turn="-45">◀ 左へ</button><button class="btn sm ghost" data-turn="45">右へ ▶</button></div>`:''}
+ <div class="ctl" style="margin-top:6px">${[['lines','星座の線'],['cnames','星座名'],['names','1等星の名前'],['aster','大三角など'],['dayStars','明るくても星を表示']].map(([k,n])=>`<label class="ck"><input type="checkbox" data-opt="${k}" ${S[k]?'checked':''}> ${n}</label>`).join('')}</div></div>
+ <div class="sky" id="sky">${svg}</div>
+ <div class="card small">太陽：高度${sa.alt.toFixed(0)}°　月：${ma.alt>0?`高度${ma.alt.toFixed(0)}°・方位${dirName(ma.az)}`:'地平線の下'}（${phaseName(ag.el)}・月齢${ag.age.toFixed(1)}）　${sa.alt>0?'昼（星は見えない）':sa.alt>-6?'夕方・明け方（薄明）':'夜'}　<span class="muted">時刻は${S.place>=0?PLACES[S.place][0]:'その場所'}の時刻（UTC${TZ()>=0?'+':''}${TZ()}）。${S.view==='all'?'全天：真ん中が頭の真上。寝ころんで北を上にして見上げた向き（東が左）。':'下が地平線。'}位置は目安です。</span></div>`}
+const dirName=az=>['北','北北東','北東','東北東','東','東南東','南東','南南東','南','南南西','南西','西南西','西','西北西','北西','北北西'][Math.round(az/22.5)%16];
+function upSky(){const d=curDate();$('#sky').innerHTML=skySVG(d,{view:S.view}).svg;const b=$('.ctl b');if(b)b.textContent=pad2(Math.floor(S.min/60))+':'+pad2(S.min%60);const r=$('#min');if(r)r.value=S.min}
+// 月のページ
+function vMoon(){const d=curDate();const ag=moonAge(d);const el=ag.el;
+ // 位置関係図
+ const W=420,H=420,cx=210,cy=210;let g=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><rect width="${W}" height="${H}" fill="#0f172a" rx="14"/><text x="${W-12}" y="${cy-150}" font-size="14" fill="#fde047" text-anchor="end">太陽の光 →</text>`;
+ for(let k=0;k<4;k++)g+=`<line x1="${W-10}" y1="${cy-120+k*80}" x2="${W-60}" y2="${cy-120+k*80}" stroke="#fde04788" stroke-width="2" marker-end=""/>`;
+ g+=`<circle cx="${cx}" cy="${cy}" r="140" fill="none" stroke="#475569" stroke-dasharray="4 5"/><circle cx="${cx}" cy="${cy}" r="26" fill="#2563eb"/><path d="M ${cx} ${cy-26} A 26 26 0 0 0 ${cx} ${cy+26} Z" fill="#0b1020" opacity=".7"/><text x="${cx}" y="${cy+46}" font-size="13" fill="#cbd5e1" text-anchor="middle">地球（北極側から）</text>`;
+ for(let k=0;k<8;k++){const a=k*45;const x=cx+140*Math.cos(a*D2R),y=cy-140*Math.sin(a*D2R);g+=`<circle cx="${x}" cy="${y}" r="13" fill="#334155"/><path d="M ${x} ${y-13} A 13 13 0 0 1 ${x} ${y+13} Z" fill="#fef3c7"/>`}
+ const mx=cx+140*Math.cos(el*D2R)*-1,my=cy-140*Math.sin(el*D2R)*-1;
+ // 太陽は右（離角0＝新月は太陽側＝右）
+ const ax=cx+140*Math.cos(el*D2R),ay=cy-140*Math.sin(el*D2R);
+ g+=`<circle cx="${ax}" cy="${ay}" r="19" fill="none" stroke="#f59e0b" stroke-width="3"/><text x="${ax}" y="${ay-24}" font-size="13" fill="#fbbf24" text-anchor="middle">いまの月</text></svg>`;
+ // カレンダー
+ const [Y,M]=S.date.split('-').map(Number);const first=new Date(Y,M-1,1);const days=new Date(Y,M,0).getDate();let cal=`<div class="moonrow">${'日月火水木金土'.split('').map(w=>`<div style="background:none;font-weight:800">${w}</div>`).join('')}`;for(let i=0;i<first.getDay();i++)cal+='<div style="background:none"></div>';
+ for(let dd=1;dd<=days;dd++){const t=atLocal(Y,M,dd,21*60);const a=moonAge(t);const ds=Y+'-'+pad2(M)+'-'+pad2(dd);cal+=`<div class="${ds===S.date?'today':''}" data-goto="${ds}" style="cursor:pointer"><div>${dd}</div><svg viewBox="0 0 30 30" width="28" height="28">${moonShape(15,15,12,a.el,0,'#cbd5e1','#f59e0b')}</svg><div>${a.age.toFixed(0)}</div></div>`}cal+='</div>';
+ // 出・南中・入り（その日の目安）
+ const ev=moonEvents(S.date);
+ $('#main').innerHTML=`<div class="card"><div class="ctl"><input class="inp" type="date" id="date" value="${S.date}" style="width:auto"><button class="btn sm ghost" data-day="-1">−1日</button><button class="btn sm ghost" data-day="1">＋1日</button><button class="btn sm" data-act="now">今日</button></div></div>
+ <div class="two"><div class="card"><div class="row" style="align-items:center;gap:16px"><svg viewBox="0 0 120 120" width="120" height="120"><rect width="120" height="120" rx="14" fill="#0f172a"/>${moonShape(60,60,46,el,0,'#334155','#fef3c7')}</svg><div><div style="font-size:26px;font-weight:900">${phaseName(el)}</div><div>月齢 ${ag.age.toFixed(1)}（${S.date} ${pad2(Math.floor(S.min/60))}:${pad2(S.min%60)}）</div><div class="small">月の出 ${ev.rise||'—'}　南中 ${ev.transit||'—'}　月の入り ${ev.set||'—'}</div><div class="small muted">${S.place>=0?PLACES[S.place][0]:'指定の場所'}・目安</div></div></div>
+  <div style="margin-top:10px">${g}</div><p class="small muted">太陽の光は右から。月はいつも太陽側の半分が光っています。地球から見て光って見える部分が月の形になります（北半球から見た形）。</p></div>
+  <div class="card"><h3 style="margin-top:0">${Y}年${M}月の月（21時ごろ）</h3>${cal}<h3>月の形と見える時刻・方角（目安）</h3><table class="tbl small" style="width:100%;border-collapse:collapse">${[['新月','—','太陽と同じ方向で見えない'],['三日月','夕方 西の空','日の入り後すぐしずむ'],['上弦の月','夕方 南の空','真夜中に西にしずむ（右半分が光る）'],['満月','夕方 東の空','真夜中に南、明け方に西'],['下弦の月','真夜中 東の空','明け方に南（左半分が光る）'],['二十六夜の月','明け方 東の空','日の出前に見える']].map(r=>`<tr>${r.map(c=>`<td style="border:1px solid var(--line);padding:4px">${c}</td>`).join('')}</tr>`).join('')}</table></div></div>`}
+function moonEvents(date){const [y,m,dd]=date.split('-').map(Number);let prev=null,res={};let bestAlt=-99,bt=null;for(let t=0;t<=1440;t+=5){const d=atLocal(y,m,dd,t);const mo=moonPos(d);const a=altaz(mo.ra,mo.dec,lst(d,S.lon),S.lat).alt;const hm=pad2(Math.floor(t/60)%24)+':'+pad2(t%60);if(prev!=null){if(prev<-.3&&a>=-.3&&!res.rise)res.rise=hm;if(prev>=-.3&&a<-.3&&!res.set)res.set=hm}if(a>bestAlt&&t<1440){bestAlt=a;bt=hm}prev=a}if(bestAlt>0)res.transit=bt;return res}
+// クイズ
+const QZ=[['夕方、南の空に見える月は？',['上弦の月','満月','下弦の月','三日月'],0],['夕方、東の空からのぼる月は？',['満月','上弦の月','三日月','下弦の月'],0],['明け方、南の空に見える月は？',['下弦の月','上弦の月','満月','三日月'],0],['夕方、西の空の低いところに見える細い月は？',['三日月','下弦の月','満月','上弦の月'],0],['真夜中に南の空に見える月は？',['満月','上弦の月','下弦の月','三日月'],0],['月が満ち欠けする周期はおよそ何日？',['約29.5日','約7日','約15日','約365日'],0],['月が光って見えるのはなぜ？',['太陽の光を反射しているから','月が自分で光っているから','地球の光を反射しているから','星の光を集めているから'],0],['新月のとき、月はどこにある？',['太陽と同じ方向','太陽と反対の方向','地球のかげの中','太陽と直角の方向'],0],['星が東から西へ動いて見えるのはなぜ？',['地球が自転しているから','地球が公転しているから','星が動いているから','月が回っているから'],0],['星は1時間に約何度動いて見える？',['15°','30°','1°','60°'],0],['同じ時刻に見える星座は、1か月で約何度動く？',['30°','15°','1°','90°'],0],['北の空の星は、何を中心に回って見える？',['北極星','北斗七星','カシオペヤ座','月'],0],['北の空の星は、どちら向きに回って見える？',['反時計回り','時計回り','動かない','上下に動く'],0],['冬の大三角をつくる星でないのは？',['ベガ','シリウス','ベテルギウス','プロキオン'],0],['夏の大三角をつくる星でないのは？',['リゲル','ベガ','デネブ','アルタイル'],0],['さそり座の赤い1等星は？',['アンタレス','スピカ','ベテルギウス','アルデバラン'],0],['春の大曲線は、北斗七星→アークトゥルス→どの星？',['スピカ','レグルス','シリウス','ベガ'],0],['同じ時刻に見える星座が季節で変わるのはなぜ？',['地球が公転しているから','地球が自転しているから','星座が動いているから','月の位置が変わるから'],0],['上弦の月は、どちら側が光っている？（北半球）',['右側','左側','上側','下側'],0],['月食が起こるときの月の形は？',['満月','新月','上弦の月','下弦の月'],0],['日食が起こるときの月の形は？',['新月','満月','上弦の月','三日月'],0]];
+let QI=null;
+function vQuiz(){if(!QI)nextQ();const q=QZ[QI.i];const st=S.qs||(S.qs={ok:0,n:0});$('#main').innerHTML=`<div class="card"><div class="row"><span class="badge">${st.ok} / ${st.n} 正解</span><span class="sep"></span><button class="btn sm ghost" data-act="resetQ">リセット</button></div><div class="qbig">${esc(q[0])}</div><div class="opts">${QI.o.map(o=>{let c='btn';if(QI.done!=null){if(o===q[1][q[2]])c+=' main';else if(o===QI.done)c+=' warn'}return `<button class="${c}" data-qa="${esc(o)}" ${QI.done!=null?'disabled':''}>${esc(o)}</button>`}).join('')}</div>${QI.done!=null?`<div style="margin-top:10px;font-size:18px">${QI.done===q[1][q[2]]?'<b style="color:#16a34a">○ 正解！</b>':'<b style="color:#dc2626">× 正解は「'+esc(q[1][q[2]])+'」</b>'}</div><div class="row" style="margin-top:8px"><button class="btn main" data-act="nextQ">つぎへ</button><button class="btn ghost" data-act="showSky">星空で確かめる</button></div>`:''}</div>`}
+function nextQ(){const i=Math.floor(Math.random()*QZ.length);const q=QZ[i];QI={i,o:[...q[1]].sort(()=>Math.random()-.5),done:null}}
+function render(){$('#tabs').innerHTML=[['sky','星空'],['moon','月の満ち欠け'],['quiz','クイズ']].map(([k,n])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${n}</button>`).join('');({sky:vSky,moon:vMoon,quiz:vQuiz})[S.tab]()}
+function shiftDay(n){const d=parseD(S.date);d.setDate(d.getDate()+n);S.date=ymd(d);save()}
+const ACT={now(){const n=new Date(Date.now()+TZ()*3600000);S.date=n.getUTCFullYear()+'-'+pad2(n.getUTCMonth()+1)+'-'+pad2(n.getUTCDate());S.min=n.getUTCHours()*60+n.getUTCMinutes();save();render()},
+ play(){if(PLAY){clearInterval(PLAY);PLAY=null;render();return}PLAY=setInterval(()=>{S.min+=6;if(S.min>=1440){S.min-=1440;shiftDay(1);const di=$('#date');if(di)di.value=S.date}upSky()},60);render()},
+ nextQ(){nextQ();render()},resetQ(){S.qs={ok:0,n:0};save();render()},showSky(){S.tab='sky';save();render()}};
+document.addEventListener('click',e=>{const t=e.target;let el;
+ if(el=t.closest('[data-tab]')){S.tab=el.dataset.tab;if(PLAY){clearInterval(PLAY);PLAY=null}save();render();return}
+ if(el=t.closest('[data-day]')){shiftDay(+el.dataset.day);render();return}
+ if(el=t.closest('[data-hr]')){S.min=(S.min+60*+el.dataset.hr+1440)%1440;save();render();return}
+ if(el=t.closest('[data-view]')){S.view=el.dataset.view;save();render();return}
+ if(el=t.closest('[data-dir]')){S.dir=+el.dataset.dir;save();render();return}
+ if(el=t.closest('[data-turn]')){S.dir=norm(S.dir+ +el.dataset.turn);save();render();return}
+ if(el=t.closest('[data-goto]')){S.date=el.dataset.goto;save();render();return}
+ if(el=t.closest('[data-qa]')){if(QI.done!=null)return;QI.done=el.dataset.qa;const q=QZ[QI.i];S.qs=S.qs||{ok:0,n:0};S.qs.n++;if(QI.done===q[1][q[2]])S.qs.ok++;save();render();return}
+ if(el=t.closest('[data-act]'))ACT[el.dataset.act]?.()});
+document.addEventListener('input',e=>{if(e.target.id==='min'){S.min=+e.target.value;save();upSky()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.opt){S[t.dataset.opt]=t.checked;save();render();return}const m={place:()=>{S.place=+t.value;if(S.place>=0){S.lat=PLACES[S.place][1];S.lon=PLACES[S.place][2]}},lat:()=>S.lat=Math.max(-90,Math.min(90,+t.value||0)),lon:()=>S.lon=Math.max(-180,Math.min(180,+t.value||0)),date:()=>{if(t.value)S.date=t.value}};if(m[t.id]){m[t.id]();save();render()}});
+// ドラッグで向きを変える
+let DG=null;document.addEventListener('pointerdown',e=>{if(!e.target.closest('#sky')||S.view!=='dir')return;DG={x:e.clientX,d:S.dir}});document.addEventListener('pointermove',e=>{if(!DG)return;const w=$('#sky').clientWidth;S.dir=norm(Math.round(DG.d-(e.clientX-DG.x)/w*120));upSky()});document.addEventListener('pointerup',()=>{if(DG){DG=null;save();render()}});
+render();registerSW();
+
+/* バックアップ（このアプリのデータだけを書き出し・読みこみ） */
+(function(){const ft=document.querySelector('footer');if(!ft||ft.querySelector('.bk-btn'))return;
+const seg=location.pathname.split('/').filter(s=>s&&!/\.html?$/.test(s));const slug="note-"+decodeURIComponent(seg[seg.length-1]||'app');
+const mine=k=>k===slug||k.startsWith(slug+'.')||k.startsWith(slug+'-')||k.startsWith(slug+'_');
+const b=document.createElement('button');b.className='btn sm ghost bk-btn';b.textContent='💾 バックアップ';b.style.marginLeft='6px';ft.appendChild(b);
+b.onclick=async()=>{const keys=Object.keys(localStorage).filter(mine);const r=await dialogOpen('バックアップ',`<p>この端末に保存されている「${esc(document.title.split('｜')[0])}」のデータを、ファイルに書き出したり、書き出したファイルからもどしたりできます。</p><p class="small muted">いま保存されているデータ：${keys.length}件。写真など一部のアプリの画像は入りません。</p>`,[['とじる','ghost',0],['ファイルからもどす','',2],['書き出す','main',1]]);
+ if(r.v===1){const data={};keys.forEach(k=>data[k]=localStorage.getItem(k));const d=new Date();download(`${slug}_バックアップ_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`,JSON.stringify({app:slug,at:d.toISOString(),data}))}
+ if(r.v===2){const f=await pickFile('.json,application/json');if(!f)return;let o;try{o=JSON.parse(f.text)}catch(e){toast('読みこめないファイルです');return}if(!o||!o.data||(o.app&&o.app!==slug)){toast('このアプリのバックアップではありません');return}if(!await confirmBox('いまのデータをバックアップの内容に置きかえます。よろしいですか？','もどす'))return;Object.keys(localStorage).filter(mine).forEach(k=>localStorage.removeItem(k));Object.entries(o.data).forEach(([k,v])=>{if(mine(k))localStorage.setItem(k,v)});location.reload()}}})();
+</script>
+<script>/*ZM ぞえもんのマーク*/(function(){if(document.querySelector('.zm-badge,.zm-foot'))return;const I='data:image/webp;base64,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';const st=document.createElement('style');st.textContent='.zm-badge{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 2px;border:1px solid #e7e5e4;border-radius:999px;background:#fff;color:#57534e;font-size:12px;font-weight:700;white-space:nowrap;line-height:1}.zm-badge img{width:28px;height:28px;border-radius:50%;border:1px solid #d6d3d1;display:block}.zm-foot{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#78716c}.zm-foot img{width:22px;height:22px;border-radius:50%;border:1px solid #d6d3d1;display:block}.zm-badge,.zm-foot a{text-decoration:none!important;cursor:pointer}.zm-badge{color:#57534e!important}.zm-foot a{display:inline-flex;align-items:center;gap:6px;color:inherit!important;padding:6px 8px}.zm-badge:focus-visible,.zm-foot a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}@media print{.zm-badge,.zm-foot{display:none!important}}';document.head.appendChild(st);const h=document.querySelector('header.top');if(h){const b=document.createElement('a');b.className='zm-badge';b.href='https://www.instagram.com/zoemon123/';b.target='_blank';b.rel='noopener noreferrer';b.title='ぞえもんのInstagramをひらく';b.innerHTML='<img src="'+I+'" alt="ぞえもん">ぞえもん';h.appendChild(b)}const f=document.querySelector('footer');if(f){const d=document.createElement('div');d.className='zm-foot';d.innerHTML='<a href="https://www.instagram.com/zoemon123/" target="_blank" rel="noopener noreferrer" title="ぞえもんのInstagramをひらく"><img src="'+I+'" alt=""><span>ぞえもんの先生アプリ　© 2026 zoemon-lab</span></a>';f.appendChild(d)}})();/*/ZM*/</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "ゲンコウヨウシ｜原稿用紙で書く・数える（アプリ帖版）",
+  "short_name": "ゲンコウヨウシ・帖",
+  "description": "文を入力すると、原稿用紙の使い方（段落の頭は1マス下げ、句読点・閉じかっこを行の頭に置かない（前の行のマスにいっしょに入れる）、小さい「っ・ゃ」は右上、縦書きのかっこ・のばし棒の向き、。」は同じマス）どおりにマスへ並べます。文字数・使った行",
+  "id": "/note/genkou-youshi/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e2ece2",
+  "theme_color": "#23544a",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

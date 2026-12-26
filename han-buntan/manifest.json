@@ -1,0 +1,27 @@
+{
+  "name": "ハンノブンタン｜班の役割分担としめ切り（アプリ帖版）",
+  "short_name": "ハンノブンタン・帖",
+  "description": "プロジェクト：名前・しめ切り・メンバー（役割：リーダー・記録・タイムキーパー・発表・資料…）。やること：内容・担当（ひとりか、みんな）・しめ切り・見つもり（小・中・大）・メモ。ボード：まだ／作業中／できた／確認OK の4列、タップで次へ。メ",
+  "id": "/note/han-buntan/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#dce3ef",
+  "theme_color": "#28385b",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

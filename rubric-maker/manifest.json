@@ -1,0 +1,27 @@
+{
+  "name": "ルーブリックメーカー｜作って配って名簿で評価（アプリ帖版）",
+  "short_name": "ルーブリックメーカー・帖",
+  "description": "レポート・説明・発表・作品などのルーブリックを型から作り、生徒用（自己評価らん付き）を印刷。名簿でタップして評価すると合計点と観点別ABCが出てCSVに。データは端末の中だけ。",
+  "id": "/note/rubric-maker/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5ede4",
+  "theme_color": "#782838",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

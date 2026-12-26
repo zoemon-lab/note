@@ -1,0 +1,27 @@
+{
+  "name": "ケイジモジ｜掲示物の大きな文字（アプリ帖版）",
+  "short_name": "ケイジモジ・帖",
+  "description": "学級目標・めあて・行事のスローガン・教室の表示などの大きな文字を、A4/A3の紙いっぱいに自動でおさまる大きさで印刷します。横書き・縦書き、1行1枚・1文字1枚、ふりがな（｜漢字《かんじ》）、ふちどり文字（色画用紙に切りぬく用）、2×2など",
+  "id": "/note/keiji-moji/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#d8ad74",
+  "theme_color": "#8b351e",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

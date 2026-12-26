@@ -1,0 +1,27 @@
+{
+  "name": "ゴウドウジョウケン｜合同条件・相似条件（アプリ帖版）",
+  "short_name": "ゴウドウジョウケン・帖",
+  "description": "向きや裏返しを変えた2つの三角形に、等しい辺（｜の印）・等しい角（弧の印）・直角・長さや角度がかかれます。「どの条件で合同（相似）といえるか」「△ABC≡△□□□ の頂点の順」を答えます。2辺と間ではない角、3つの角だけ、などの『いえない』",
+  "id": "/note/goudou-jouken/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e1ebe2",
+  "theme_color": "#194939",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

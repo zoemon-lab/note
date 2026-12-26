@@ -1,0 +1,27 @@
+{
+  "name": "ジサ｜時差と、会える時間さがし（アプリ帖版）",
+  "short_name": "ジサ・帖",
+  "description": "海外の学校・保護者・日本の本部との連絡に使う時差の道具です。世界の都市の「いま」を昼夜の帯で見くらべ、みんなが起きている時間・働いている時間から打ち合わせの候補を出します。締め切りの変換、夏時間の切りかわりのお知らせ、そのまま送れる案内文つ",
+  "id": "/note/jisa/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#cfdbe6",
+  "theme_color": "#243453",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

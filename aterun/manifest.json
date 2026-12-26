@@ -1,0 +1,27 @@
+{
+  "name": "アテルン｜かたよらない指名と発表順（アプリ帖版）",
+  "short_name": "アテルン・帖",
+  "description": "名簿から公平に指名（当たった回数を覚えて偏らない）、発表順・ランダムグループ・授業タイマー。プロジェクターに大きく映せます。データは端末の中だけ。",
+  "id": "/note/aterun/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#321934",
+  "theme_color": "#722345",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

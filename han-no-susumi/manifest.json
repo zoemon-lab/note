@@ -1,0 +1,27 @@
+{
+  "name": "ハンノススミ｜班の進み具合ボード（アプリ帖版）",
+  "short_name": "ハンノススミ・帖",
+  "description": "班ごとの今の状態（考え中→話し合い中→まとめ中→終わり、困ったらヘルプ）を、先生がタップするだけで大きく映せます。それぞれの状態になってからの時間も表示し、ヘルプの班は目立たせ、待っている順もわかります。終わった班には次の課題を出せます。",
+  "id": "/note/han-no-susumi/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#162e40",
+  "theme_color": "#132f46",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

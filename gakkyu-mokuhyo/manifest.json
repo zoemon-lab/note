@@ -1,0 +1,27 @@
+{
+  "name": "ガッキュウモクヒョウ｜学級目標・月目標の掲示とふりかえり（アプリ帖版）",
+  "short_name": "ガッキュウモクヒョウ・帖",
+  "description": "候補を出して投票（タップで票を数える）→ 決まったものを学級目標・月目標に。学級目標は「あいうえお作文」や説明の行もつけられます。掲示ポスター：A3/A4、横書き・縦書き、5つのデザイン、文字の大きさは紙に合わせて自動で最大に。月の目標：4",
+  "id": "/note/gakkyu-mokuhyo/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ebe5f5",
+  "theme_color": "#392c69",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
