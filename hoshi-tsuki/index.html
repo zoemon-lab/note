@@ -282,8 +282,8 @@ function moonShape(cx,cy,r,el,rot=0,dark='#1e293b',lit='#fde68a'){const k=Math.c
  const top=`${cx} ${cy-r}`,bot=`${cx} ${cy+r}`;const outer=`A ${r} ${r} 0 0 ${waxing?1:0} ${bot}`;const inner=`A ${rx} ${r} 0 0 ${(k>0)===waxing?0:1} ${top}`;
  return `<g transform="rotate(${-rot} ${cx} ${cy})"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${dark}"/><path d="M ${top} ${outer} ${inner} Z" fill="${lit}"/></g>`}
 // ===== 状態 =====
-function defaults(){const n=new Date();return {v:1,tab:'sky',place:0,lat:35.68,lon:139.69,date:ymd(n),min:n.getHours()*60+n.getMinutes(),view:'dir',dir:180,lines:true,names:true,aster:true,dayStars:false,cnames:true}}
-let S=defaults();try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1)S={...defaults(),...j}}catch(e){}
+function defaults(){const n=new Date();return {v:1,pv:1,tab:'sky',place:0,lat:35.68,lon:139.69,date:ymd(n),min:n.getHours()*60+n.getMinutes(),view:'dir',dir:180,lines:true,names:true,aster:true,dayStars:false,cnames:true}}
+let S=defaults();try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1){S={...defaults(),...j};/* 前の版の場所の番号を、今の一覧に合わせる */if(!j.pv&&S.place>4)S.place=S.place===5?-1:S.place-1}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function curDate(){const [y,m,d]=S.date.split('-').map(Number);return atLocal(y,m,d,S.min)}
 function atLocal(y,m,d,min){return new Date(Date.UTC(y,m-1,d,0,min)-TZ()*3600000)}

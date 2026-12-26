@@ -218,7 +218,9 @@ const D=[{name:'方程式を解く手順',mode:'line',src:'わからない数を
  {name:'理科：実験の手順',mode:'line',src:'実験の目的と予想を確かめる\n器具を準備する\n= 安全めがねをかける\n実験を行い、結果を記録する\n片づけをする\n結果から考察する'}];
 function defaults(){return {v:1,sets:D.map((d,i)=>({id:'s'+i,...d})),cur:'s0',play:{}}}
 let S=defaults();
-function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1)S={...defaults(),...j}}catch(e){}}
+// 前の版の見本の文だけ、今の見本に変える（自分で書いた文はそのまま）
+const hs=t=>[...String(t)].reduce((h,c)=>(h*31+c.codePointAt(0))|0,7);
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1){S={...defaults(),...j};S.sets.forEach(s=>{if(hs(s.src)===-1347278945)s.src=D[1].src})}}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('保存できませんでした')}}
 const ST=()=>S.sets.find(s=>s.id===S.cur)||S.sets[0];
 const KANA='アイウエオカキクケコサシスセソタチツテト';
